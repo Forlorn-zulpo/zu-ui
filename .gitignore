@@ -1,0 +1,11 @@
+# build outputs (release tarball in dist/ is committed on purpose)
+dist/zu-ui-linux-amd64
+dist/zu-ui-linux-arm64
+dist/zu-ui-1.0.0/
+# local test/runtime data
+tests/
+*.log
+data.json
+config.json
+cert.pem
+key.pem

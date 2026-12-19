@@ -1,0 +1,3619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>zu-ui · 单机版</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --side:#2e3440; --side2:#3b4252; --accent:#5e81ac; --accent2:#81a1c1;
+  --bg:#eceff4; --card:#ffffff; --text:#2e3440; --muted:#6b7686; --line:#d8dee9;
+  --green:#a3be8c; --green-d:#7fa463; --red:#bf616a; --yellow:#ebcb8b; --orange:#d08770;
+  --purple:#b48ead; --teal:#8fbcbb; --radius:12px;
+  --shadow:0 1px 3px rgba(46,52,64,.08),0 4px 14px rgba(46,52,64,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--text)}
+a{color:var(--accent)}
+.hidden{display:none!important}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#c3ccd9;border-radius:4px}
+
+/* ---------- 登录 ---------- */
+#loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#2e3440 0%,#3b4252 55%,#434c5e 100%)}
+.login-card{width:400px;max-width:100%;background:var(--card);border-radius:16px;padding:34px 32px 26px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:left}
+.brand-mark{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#eceff4;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+.login-card h1{font-size:26px;font-weight:800;letter-spacing:.2px}
+.login-sub{color:var(--muted);margin:5px 0 24px;font-size:13px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#434c5e}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.input,select.input,textarea.input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fbfcfe;outline:none;transition:border-color .15s,box-shadow .15s}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,129,172,.18);background:#fff}
+textarea.input{resize:vertical;min-height:64px;line-height:1.5}
+.login-err{color:var(--red);font-size:13px;min-height:18px;margin:2px 0 8px}
+.login-features{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.login-features .lf-title{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px;margin-bottom:10px}
+.login-features ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+.login-features li{font-size:13px;color:#4c566a;display:flex;align-items:center;gap:7px}
+.login-features li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+
+/* ---------- 按钮/控件 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font-size:13.5px;font-weight:600;transition:all .15s;white-space:nowrap}
+.btn:hover{border-color:var(--accent2);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#4c6f96;color:#fff}
+.btn.danger{background:#fff;border-color:#e3b7bb;color:var(--red)}
+.btn.danger:hover{background:var(--red);color:#fff}
+.btn.block{width:100%;padding:11px;font-size:15px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.sm{padding:5px 11px;font-size:12.5px;border-radius:7px}
+.icon-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:#4c566a;transition:all .15s;flex:none}
+.icon-btn:hover{border-color:var(--accent2);color:var(--accent)}
+.icon-btn.danger:hover{border-color:var(--red);color:var(--red)}
+.icon-btn svg{width:16px;height:16px}
+.switch{position:relative;display:inline-block;width:48px;height:28px;flex:none;vertical-align:middle}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch i{position:absolute;inset:0;background:#c3ccd9;border-radius:99px;transition:.2s;cursor:pointer}
+.switch i::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.switch input:checked+i{background:var(--green-d)}
+.switch input:checked+i::before{transform:translateX(20px)}
+.seg{display:inline-flex;background:#e5e9f0;border-radius:9px;padding:3px;gap:2px}
+.seg button{border:none;background:transparent;padding:6px 14px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted);transition:all .15s}
+.seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(46,52,64,.15)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2.5px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#e5e9f0;color:#4c566a;white-space:nowrap}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#aab4c4}
+.pill.ok{background:#e6efdd;color:#5b7a45}.pill.ok .dot{background:var(--green-d)}
+.pill.bad{background:#f6e1e3;color:#a03d47}.pill.bad .dot{background:var(--red)}
+.pill.info{background:#dde7f2;color:#41618a}.pill.info .dot{background:var(--accent)}
+.pill.warn{background:#f7ecd2;color:#8a6d2f}.pill.warn .dot{background:#d9a93f}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+.switch-row .sr-text b{display:block;font-size:14px}
+.switch-row .sr-text span{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- 布局 ---------- */
+#appView{display:flex;min-height:100vh}
+#sidebar{width:218px;flex:none;background:var(--side);color:#d8dee9;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side-brand{padding:22px 20px 18px;border-bottom:1px solid rgba(216,222,233,.12)}
+.side-brand .brand-mark{width:40px;height:40px;font-size:19px;margin-bottom:10px}
+.side-brand h1{font-size:20px;color:#eceff4;font-weight:800}
+.side-brand p{font-size:12px;color:#9aa7ba;margin-top:3px}
+#sideNav{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:3px;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#c3ccd9;font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;text-align:left;width:100%;transition:all .15s}
+.nav-item svg{width:18px;height:18px;flex:none}
+.nav-item:hover{background:var(--side2);color:#eceff4}
+.nav-item.on{background:var(--accent);color:#fff}
+.side-foot{padding:14px 20px;border-top:1px solid rgba(216,222,233,.12);font-size:12px;color:#9aa7ba;line-height:1.9}
+.side-foot b{color:#d8dee9;font-weight:600}
+#main{flex:1;min-width:0;display:flex;flex-direction:column}
+#topbar{position:sticky;top:0;z-index:40;background:rgba(236,239,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:13px 26px;display:flex;align-items:center;gap:12px}
+#topbar h2{font-size:18px;font-weight:800;margin-right:auto}
+#content{width:100%;max-width:1240px;margin:0 auto;padding:24px 26px 40px}
+.page{display:none}.page.on{display:block}
+.banner{display:flex;gap:10px;align-items:flex-start;background:#f7ecd2;border:1px solid #e8d5a3;color:#6e571f;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+.card h3{font-size:15.5px;font-weight:800;margin-bottom:4px}
+.card .card-sub{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-head h3{margin:0;margin-right:auto}
+.grid{display:grid;gap:18px}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.stat-card .s-label{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+.stat-card .s-value{font-size:27px;font-weight:800;margin:6px 0 4px;letter-spacing:-.5px}
+.stat-card .s-sub{font-size:12.5px;color:var(--muted);line-height:1.55}
+.bar{height:7px;background:#e5e9f0;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.bar i.green{background:var(--green-d)}.bar i.orange{background:var(--orange)}.bar i.purple{background:var(--purple)}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar .spacer{flex:1}
+.search-box{position:relative;min-width:220px;flex:0 1 300px}
+.search-box input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:8px;background:#fff;outline:none}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,129,172,.18)}
+.search-box svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.hint-line{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.7}
+.hint-line b{color:var(--text)}
+
+/* ---------- 表格 ---------- */
+.table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px;padding:12px 16px;border-bottom:1px solid var(--line);background:#f7f9fc;white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid #eef1f6;vertical-align:middle;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f7f9fc}
+.cell-name{font-weight:700}
+.cell-sub{font-size:12px;color:var(--muted);margin-top:2px;font-weight:400}
+.row-actions{display:flex;gap:7px}
+.empty-state{text-align:center;padding:52px 20px;color:var(--muted)}
+.empty-state .e-title{font-size:16px;font-weight:700;color:#4c566a;margin-bottom:6px}
+.empty-state p{font-size:13px;line-height:1.7}
+
+/* ---------- 弹窗 ---------- */
+.overlay{position:fixed;inset:0;background:rgba(46,52,64,.55);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto}
+.modal{background:#fff;border-radius:14px;width:620px;max-width:100%;box-shadow:0 22px 60px rgba(0,0,0,.3);animation:pop .16s ease}
+.modal.wide{width:700px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:16.5px;font-weight:800;margin-right:auto}
+.modal-close{border:none;background:#eef1f6;width:30px;height:30px;border-radius:8px;font-size:14px;color:#4c566a}
+.modal-close:hover{background:#e0e6ef}
+.modal-body{padding:20px 22px;max-height:calc(100vh - 220px);overflow-y:auto}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:15px 22px;border-top:1px solid var(--line)}
+.modal .err{color:var(--red);font-size:13px;margin-top:8px;line-height:1.6;white-space:pre-wrap}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+.form-section{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:1px;margin:18px 0 12px;padding-top:16px;border-top:1px dashed var(--line)}
+.form-section:first-child{margin-top:0;padding-top:0;border-top:none}
+.port-draw{display:flex;align-items:center;gap:10px;background:#f2f5f9;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.port-draw b{font-size:17px;letter-spacing:.5px;margin-right:auto}
+.qr-wrap{text-align:center;padding:6px 0}
+.qr-wrap canvas{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.link-box{display:flex;gap:8px;margin-top:14px}
+.link-box input{flex:1;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.link-list{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto}
+.link-list .li{display:flex;gap:8px;align-items:center}
+.link-list .li span{flex:1;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;line-height:1.5}
+
+/* ---------- toast ---------- */
+#toasts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:var(--side);color:#eceff4;padding:11px 20px;border-radius:10px;font-size:13.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center;max-width:92vw;line-height:1.55}
+.toast.ok{background:#5b7a45}.toast.error{background:#a03d47}
+
+/* ---------- 仪表盘/其它 ---------- */
+.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed #eef1f6;font-size:13.5px}
+.kv:last-child{border-bottom:none}
+.kv span{color:var(--muted)}.kv b{font-weight:700;text-align:right;word-break:break-all}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.conn-big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.conn-split{display:flex;gap:26px;margin-top:6px}
+.conn-split div b{font-size:19px;display:block}
+.conn-split div span{font-size:12px;color:var(--muted);font-weight:700}
+.ratio-bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:#e5e9f0;margin-top:14px}
+.ratio-bar i{display:block;height:100%}
+#rateChart{width:100%;height:150px;display:block}
+.chart-legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.chart-legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.dns-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.dns-card{border:2px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;background:#fff;transition:all .15s;text-align:left;width:100%}
+.dns-card:hover{border-color:var(--accent2)}
+.dns-card.on{border-color:var(--accent);background:#f2f6fb;box-shadow:0 0 0 3px rgba(94,129,172,.15)}
+.dns-card h4{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.dns-card .radio{width:17px;height:17px;border-radius:50%;border:2px solid #c3ccd9;flex:none;position:relative}
+.dns-card.on .radio{border-color:var(--accent)}
+.dns-card.on .radio::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--accent)}
+.dns-card p{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps.c4{grid-template-columns:repeat(4,1fr)}
+.step{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:16px}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.step b{display:block;margin-bottom:5px;font-size:13.5px}
+.step p{font-size:12.5px;color:var(--muted);line-height:1.65}
+.cmd-box{display:flex;gap:8px;align-items:stretch;margin-top:10px}
+.cmd-box code{flex:1;background:var(--side);color:#d8dee9;border-radius:8px;padding:11px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;line-height:1.6}
+#logbox{background:var(--side);color:#d8dee9;border-radius:10px;padding:16px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.75;height:430px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
+.result-box{background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:13px 16px;font-size:13px;line-height:1.8;margin-top:12px;white-space:pre-wrap;word-break:break-all}
+.result-box:empty{display:none}
+
+/* ---------- 手机端 ---------- */
+#bottomNav{display:none}
+#moreDrawer{display:none}
+@media (max-width:1020px){.grid.c4{grid-template-columns:repeat(2,1fr)}.steps.c4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){
+  #sidebar{display:none}
+  #content{padding:16px 14px 96px}
+  #topbar{padding:11px 14px}
+  #topbar h2{font-size:16px}
+  .grid.c2,.grid.c3,.dns-cards,.steps{grid-template-columns:1fr}
+  .row2,.row3{grid-template-columns:1fr}
+  .modal-body{max-height:calc(100vh - 190px)}
+  #bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--side);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  #bottomNav button{flex:1;background:transparent;border:none;color:#9aa7ba;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:9px}
+  #bottomNav button svg{width:20px;height:20px}
+  #bottomNav button.on{color:#fff;background:var(--accent)}
+  #moreDrawer{display:block;position:fixed;inset:0;z-index:90;background:rgba(46,52,64,.55)}
+  #moreDrawer .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  #moreDrawer h3{font-size:15px;font-weight:800;margin-bottom:12px}
+  #moreDrawer .sheet button.item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border:none;background:#f7f9fc;border-radius:10px;font-size:14.5px;font-weight:600;margin-bottom:8px;color:var(--text);text-align:left}
+  #moreDrawer .sheet button.item svg{width:19px;height:19px;color:var(--accent)}
+  #toasts{bottom:88px}
+  .login-card{padding:28px 24px 22px}
+}
+@media (max-width:480px){.grid.c4{grid-template-columns:1fr 1fr}.stat-card .s-value{font-size:21px}}
+</style>
+</head>
+<body>
+
+<!-- 登录 -->
+<div id="loginView">
+  <div class="login-card">
+    <div class="brand-mark">zu</div>
+    <h1>zu-ui</h1>
+    <div class="login-sub">单机版 · 装哪台管哪台</div>
+    <div class="field"><label for="loginUser">用户名</label>
+      <input class="input" id="loginUser" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="请输入用户名"></div>
+    <div class="field"><label for="loginPass">密码</label>
+      <input class="input" id="loginPass" type="password" autocomplete="off" placeholder="请输入密码"></div>
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn primary block" id="loginBtn">登 录</button>
+    <div class="login-features">
+      <div class="lf-title">核心功能</div>
+      <ul>
+        <li>10 种节点协议</li><li>批量创建节点</li>
+        <li>二维码 / 链接分享</li><li>出口管理与测试</li>
+        <li>DNS 设置</li><li>核心自动更新</li>
+        <li>连接与流量统计</li><li>备份 / 恢复</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 主界面 -->
+<div id="appView" class="hidden">
+  <aside id="sidebar">
+    <div class="side-brand">
+      <div class="brand-mark">zu</div>
+      <h1>zu-ui</h1>
+      <p>单机版 · 装哪台管哪台</p>
+    </div>
+    <nav id="sideNav"></nav>
+    <div class="side-foot" id="sideFoot">核心版本 <b>—</b><br>IPv6 <b>—</b></div>
+  </aside>
+  <div id="main">
+    <header id="topbar">
+      <h2 id="pageTitle">仪表盘</h2>
+      <span class="pill" id="corePill"><span class="dot"></span>核心检测中</span>
+      <span class="pill info" id="ipv6Pill">IPv6 —</span>
+      <button class="btn sm" id="logoutBtn">退出</button>
+    </header>
+    <div id="content">
+      <div class="banner hidden" id="defaultPwBanner">
+        <span>⚠️</span><span>当前仍在使用默认账号密码，请尽快到「面板设置」修改账号和密码，避免面板被他人登录。</span>
+      </div>
+      <section class="page" id="page-dashboard"></section>
+      <section class="page" id="page-nodes"></section>
+      <section class="page" id="page-exits"></section>
+      <section class="page" id="page-dns"></section>
+      <section class="page" id="page-core"></section>
+      <section class="page" id="page-service"></section>
+      <section class="page" id="page-settings"></section>
+    </div>
+  </div>
+</div>
+
+<nav id="bottomNav"></nav>
+<div id="moreRoot"></div>
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript UTF8 Support (optional)
+//
+// Copyright (c) 2011 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+!function(qrcode) {
+
+  //---------------------------------------------------------------------
+  // overwrite qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+}(qrcode);
+
+</script>
+<script>
+"use strict";
+/* ================= 常量 ================= */
+const PROTOCOLS=[
+ ["vless-reality","VLESS Reality"],["vless-ws","VLESS WS+TLS"],["trojan-ws","Trojan WS+TLS"],
+ ["vless-grpc","VLESS gRPC+TLS"],["anytls","AnyTLS"],["any-reality","Any-Reality"],
+ ["hysteria2","Hysteria2"],["shadowsocks","Shadowsocks"],["vless-tcp","VLESS TCP"],["socks5","SOCKS5"]];
+const protoName=k=>(PROTOCOLS.find(p=>p[0]===k)||[k,k])[1];
+const EXIT_TYPES=[["socks5","SOCKS5"],["http","HTTP"],["https","HTTPS"],["shadowsocks","Shadowsocks"],
+ ["vless","VLESS"],["trojan","Trojan"],["hysteria2","Hysteria2"],["anytls","AnyTLS"]];
+const exitTypeName=k=>k==="direct"?"直连":k==="block"?"阻断":(EXIT_TYPES.find(t=>t[0]===k)||[k,k])[1];
+const SS_METHODS=["2022-blake3-aes-128-gcm","2022-blake3-aes-256-gcm","2022-blake3-chacha20-poly1305",
+ "aes-128-gcm","aes-256-gcm","chacha20-ietf-poly1305","xchacha20-ietf-poly1305","none"];
+const PAGES=[["dashboard","仪表盘"],["nodes","节点管理"],["exits","出口管理"],["dns","DNS 设置"],
+ ["core","核心管理"],["service","服务与日志"],["settings","面板设置"]];
+const ICONS={
+ dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+ nodes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6.5 16.8M12 11.5l5.5 5.3"/></svg>',
+ exits:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>',
+ dns:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>',
+ core:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+ service:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+ settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+ qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>',
+ edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'};
+
+/* ================= 状态 / 工具 ================= */
+let state={page:"dashboard",status:null,nodes:[],exits:[],settings:null,nodeSearch:"",
+ exitTests:{},dnsSel:"system",logsPaused:false,logLines:[],rateHist:[],prevNet:null,loggedIn:false};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fmtBytes(n){n=Number(n)||0;if(n<1024)return Math.round(n)+" B";const u=["KB","MB","GB","TB","PB"];let i=-1;
+ do{n/=1024;i++}while(n>=1024&&i<u.length-1);return n.toFixed(n>=100?0:n>=10?1:2)+" "+u[i];}
+const fmtRate=n=>fmtBytes(n)+"/s";
+function fmtUptime(sec){sec=Math.max(0,Math.floor(Number(sec)||0));const d=Math.floor(sec/86400),
+ h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60;
+ if(d)return d+" 天 "+h+" 小时";if(h)return h+" 小时 "+m+" 分";if(m)return m+" 分 "+s+" 秒";return s+" 秒";}
+function fmtTime(v){if(!v)return "—";const d=typeof v==="number"?new Date(v<1e12?v*1000:v):new Date(v);
+ return isNaN(d)?String(v):d.toLocaleString("zh-CN",{hour12:false});}
+const pct=(a,b)=>b>0?Math.min(100,Math.round(a/b*100)):0;
+function toast(msg,kind){const t=document.createElement("div");t.className="toast"+(kind?" "+kind:"");
+ t.textContent=msg;$("#toasts").appendChild(t);
+ setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .3s";setTimeout(()=>t.remove(),320);},3400);}
+async function copyText(text){try{await navigator.clipboard.writeText(text);return true;}catch(e){
+ const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+ document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}
+ ta.remove();return ok;}}
+async function doCopy(text,msg){const ok=await copyText(text);
+ toast(ok?(msg||"已复制"):"复制失败，请手动复制",ok?"ok":"error");}
+function parsePool(str){const out=new Set();String(str||"").split(",").forEach(part=>{
+ part=part.trim();if(!part)return;const m=part.match(/^(\d+)\s*-\s*(\d+)$/);
+ if(m){for(let p=+m[1];p<=+m[2]&&out.size<70000;p++)out.add(p);}
+ else if(/^\d+$/.test(part))out.add(+part);});return[...out].filter(p=>p>=1&&p<=65535);}
+function clientRandomPort(){const pool=parsePool(state.settings&&state.settings.portPool||"10000-60000");
+ const used=new Set(state.nodes.map(n=>n.port));if(state.settings)used.add(state.settings.panelPort);
+ const free=pool.filter(p=>!used.has(p));return free.length?free[Math.floor(Math.random()*free.length)]:0;}
+
+/* ================= API ================= */
+async function api(path,opts){opts=opts||{};
+ const init={method:opts.method||"GET",headers:{}};
+ if(opts.body!==undefined){init.headers["Content-Type"]="application/json";init.body=JSON.stringify(opts.body);}
+ let res;try{res=await fetch("api/"+path,init);}catch(e){const er=new Error("网络错误，请检查连接");er.status=0;throw er;}
+ if(res.status===401&&path!=="login"){if(state.loggedIn)showLogin();const er=new Error("未登录");er.status=401;throw er;}
+ let data={};try{data=await res.json();}catch(e){}
+ if(!res.ok||data.error){const er=new Error(data.error||("请求失败 ("+res.status+")"));er.status=res.status;throw er;}
+ return data;}
+const isMissing=e=>e&&(e.status===404||e.status===405);
+/* 设置保存：新接口 POST /api/settings，旧后端回退 PUT */
+const apiCaps={};
+async function saveSettings(body){if(apiCaps.settingsPut)return api("settings",{method:"PUT",body});
+ try{return await api("settings",{method:"POST",body});}
+ catch(e){if(isMissing(e)){apiCaps.settingsPut=true;return api("settings",{method:"PUT",body});}throw e;}}
+/* 面板访问保存：新接口走 POST /api/settings，旧后端回退 PUT /api/settings/panel */
+async function savePanelAccess(body){const old=()=>api("settings/panel",{method:"PUT",body:{
+  port:body.panelPort,username:body.username,password:body.password,path:body.panelPath}});
+ if(apiCaps.settingsPut)return old();
+ try{return await api("settings",{method:"POST",body});}
+ catch(e){if(isMissing(e)){apiCaps.settingsPut=true;return old();}throw e;}}
+async function randomPort(){if(!apiCaps.noRandomPort){
+  try{const d=await api("settings/random-port",{method:"POST",body:{}});
+   if(d.port)return d.port;}
+  catch(e){if(isMissing(e))apiCaps.noRandomPort=true;else throw e;}}
+ return clientRandomPort();}
+async function coreCheckUpdate(){if(apiCaps.coreCheckOld)
+  return api("core/check",{method:"POST",body:{}});
+ try{return await api("core/check-update",{method:"POST",body:{}});}
+ catch(e){if(isMissing(e)){apiCaps.coreCheckOld=true;
+  return api("core/check",{method:"POST",body:{}});}throw e;}}
+
+/* ================= 弹窗 ================= */
+function openModal(title,bodyHTML,opts){opts=opts||{};closeModal();
+ $("#modalRoot").innerHTML='<div class="overlay" id="overlay"><div class="modal'+(opts.wide?" wide":"")+
+  '" role="dialog" aria-modal="true"><div class="modal-head"><h3>'+esc(title)+
+  '</h3><button class="modal-close" id="modalClose" aria-label="关闭">✕</button></div>'+
+  '<div class="modal-body">'+bodyHTML+'<div class="err" id="modalErr"></div></div>'+
+  (opts.footer===null?"":'<div class="modal-foot">'+(opts.footer||
+   '<button class="btn" id="modalCancel">取消</button><button class="btn primary" id="modalOk">'+
+   esc(opts.okText||"确定")+"</button>")+"</div>")+"</div></div>";
+ $("#modalClose").onclick=closeModal;
+ const c=$("#modalCancel");if(c)c.onclick=closeModal;
+ $("#overlay").addEventListener("mousedown",e=>{if(e.target.id==="overlay"&&!opts.sticky)closeModal();});
+ const ok=$("#modalOk");if(ok&&opts.onOk)ok.onclick=()=>runModalOk(opts.onOk,ok);}
+async function runModalOk(fn,btn){const err=$("#modalErr");if(err)err.textContent="";
+ btn.disabled=true;const old=btn.textContent;btn.textContent="处理中…";
+ try{await fn();}catch(e){if(e.message!=="未登录"){if(err)err.textContent=e.message;else toast(e.message,"error");}
+  btn.disabled=false;btn.textContent=old;}}
+function closeModal(){$("#modalRoot").innerHTML="";}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeMore();}});
+function confirmModal(title,text,okText,onOk,danger){
+ openModal(title,'<p style="line-height:1.8;font-size:14px">'+esc(text)+"</p>",
+ {okText,onOk:async()=>{await onOk();closeModal();}});
+ if(danger){const b=$("#modalOk");b.classList.remove("primary");b.classList.add("danger");}}
+function field(label,inner,hint){return '<div class="field"><label>'+esc(label)+"</label>"+inner+
+ (hint?'<div class="hint">'+esc(hint)+"</div>":"")+"</div>";}
+const inp=(id,val,ph,type)=>'<input class="input" id="'+id+'" value="'+esc(val==null?"":val)+
+ '" placeholder="'+esc(ph||"")+'"'+(type?' type="'+type+'"':"")+' autocomplete="off" spellcheck="false">';
+function switchHTML(id,on){return '<label class="switch"><input type="checkbox" id="'+id+'"'+
+ (on?" checked":"")+'><i></i></label>';}
+function segHTML(id,options,on){return '<div class="seg" id="'+id+'">'+options.map(o=>
+ '<button type="button" data-v="'+o[0]+'"'+(o[0]===on?' class="on"':"")+">"+esc(o[1])+"</button>").join("")+"</div>";}
+function bindSeg(id,cb){const el=document.getElementById(id);if(!el)return;
+ el.querySelectorAll("button").forEach(b=>b.onclick=()=>{el.querySelectorAll("button")
+  .forEach(x=>x.classList.toggle("on",x===b));cb&&cb(b.dataset.v);});}
+const segVal=id=>{const b=document.querySelector("#"+id+" button.on");return b?b.dataset.v:"";};
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():"";};
+const num=id=>{const v=parseInt(val(id),10);return isNaN(v)?0:v;};
+const checked=id=>{const e=document.getElementById(id);return !!(e&&e.checked);};
+
+/* ================= 登录 / 导航 ================= */
+function showLogin(){state.loggedIn=false;try{localStorage.removeItem("zu_logged");}catch(e){}$("#appView").classList.add("hidden");
+ $("#bottomNav").style.display="none";$("#loginView").classList.remove("hidden");
+ $("#loginUser").value="";$("#loginPass").value="";$("#loginErr").textContent="";}
+function showApp(){state.loggedIn=true;try{localStorage.setItem("zu_logged","1");}catch(e){}$("#loginView").classList.add("hidden");
+ $("#appView").classList.remove("hidden");$("#bottomNav").style.display="";}
+async function doLogin(){const u=$("#loginUser").value.trim(),p=$("#loginPass").value;
+ if(!u||!p){$("#loginErr").textContent="请输入用户名和密码";return;}
+ $("#loginBtn").disabled=true;$("#loginBtn").textContent="登录中…";
+ try{await api("login",{method:"POST",body:{username:u,password:p}});
+  $("#loginPass").value="";showApp();await enterApp();}
+ catch(e){$("#loginErr").textContent=e.status===401?"账号或密码错误":e.message;}
+ finally{$("#loginBtn").disabled=false;$("#loginBtn").textContent="登 录";}}
+function buildNav(){$("#sideNav").innerHTML=PAGES.map(p=>
+ '<button class="nav-item" data-page="'+p[0]+'">'+ICONS[p[0]]+esc(p[1])+"</button>").join("");
+ $$("#sideNav .nav-item").forEach(b=>b.onclick=()=>gotoPage(b.dataset.page));
+ const main=PAGES.slice(0,4);
+ $("#bottomNav").innerHTML=main.map(p=>'<button data-page="'+p[0]+'">'+ICONS[p[0]]+
+  "<span>"+esc(p[1])+"</span></button>").join("")+
+  '<button id="moreBtn">'+ICONS.more+"<span>更多</span></button>";
+ $$("#bottomNav button[data-page]").forEach(b=>b.onclick=()=>gotoPage(b.dataset.page));
+ $("#moreBtn").onclick=openMore;}
+function openMore(){const rest=PAGES.slice(4);
+ $("#moreRoot").innerHTML='<div id="moreDrawer"><div class="sheet"><h3>更多</h3>'+
+  rest.map(p=>'<button class="item" data-page="'+p[0]+'">'+ICONS[p[0]]+esc(p[1])+"</button>").join("")+
+  "</div></div>";
+ $("#moreDrawer").addEventListener("mousedown",e=>{if(e.target.id==="moreDrawer")closeMore();});
+ $$("#moreDrawer .item").forEach(b=>b.onclick=()=>{closeMore();gotoPage(b.dataset.page);});}
+function closeMore(){$("#moreRoot").innerHTML="";}
+function gotoPage(page){state.page=page;
+ $$(".page").forEach(s=>s.classList.toggle("on",s.id==="page-"+page));
+ $$("#sideNav .nav-item").forEach(b=>b.classList.toggle("on",b.dataset.page===page));
+ $$("#bottomNav button[data-page]").forEach(b=>b.classList.toggle("on",b.dataset.page===page));
+ $("#pageTitle").textContent=(PAGES.find(p=>p[0]===page)||[])[1]||"";
+ window.scrollTo(0,0);refreshPage(page);}
+async function refreshPage(page){try{
+ /* 先用已有数据立即渲染，再拉新数据刷新，避免接口慢时白屏 */
+ if(page==="dashboard")renderDashboard();
+ else if(page==="nodes")renderNodes();
+ else if(page==="exits")renderExits();
+ else if(page==="dns")renderDNS();
+ else if(page==="core")renderCore();
+ else if(page==="service"){renderService();loadLogs();}
+ else if(page==="settings")renderSettings();
+ if(page==="nodes"){await Promise.all([loadNodes(),loadExits(),loadSettings()]);}
+ else if(page==="exits"){await Promise.all([loadExits(),loadNodes()]);}
+ else if(page==="settings"){await Promise.all([loadSettings(),loadNodes()]);}
+ else if(page!=="dashboard"){await loadSettings();}
+ if(state.page!==page||$("#modalRoot").innerHTML)return;
+ if(page==="nodes")renderNodes();else if(page==="exits")renderExits();
+ else if(page==="dns")renderDNS();else if(page==="core")renderCore();
+ else if(page==="service")renderService();else if(page==="settings")renderSettings();
+ }catch(e){if(e.message!=="未登录")toast(e.message,"error");}}
+
+/* ================= 数据加载 ================= */
+async function loadStatus(){state.status=await api("status");onStatus();return state.status;}
+async function loadNodes(){const d=await api("nodes");state.nodes=d.nodes||[];return state.nodes;}
+async function loadExits(){const d=await api("exits");state.exits=(d.exits||[]).map(e=>
+ e.id==="block"?Object.assign({},e,{name:"阻断"}):e);return state.exits;}
+async function loadSettings(){state.settings=await api("settings");
+ if(state.settings.dns)state.dnsSel=state.settings.dns;return state.settings;}
+function exitNameOf(id){const e=state.exits.find(x=>x.id===id);
+ return e?e.name:(id==="block"?"阻断":"直连");}
+function onStatus(){const s=state.status;if(!s)return;
+ const cp=$("#corePill");
+ cp.className="pill "+(s.coreRunning?"ok":"bad");
+ cp.innerHTML='<span class="dot"></span>'+(s.coreRunning?"核心运行中":"核心未运行");
+ const ip=$("#ipv6Pill");ip.className="pill "+(s.ipv6Enabled?"info":"warn");
+ ip.textContent="IPv6 "+(s.ipv6Enabled?"已开启":"已关闭");
+ $("#sideFoot").innerHTML="核心版本 <b>"+esc(s.coreVersion||"未知")+"</b><br>IPv6 <b>"+
+  (s.ipv6Enabled?"已开启":"已关闭")+"</b><br>面板版本 <b>"+esc(s.panelVersion||"—")+"</b>";
+ $("#defaultPwBanner").classList.toggle("hidden",!s.defaultPassword);
+ /* 速率历史：优先后端 rateHistory，否则本地按 netRx/netTx 差分 */
+ if(Array.isArray(s.rateHistory)&&s.rateHistory.length){
+  state.rateHist=s.rateHistory.map(h=>({rx:+h.rx||0,tx:+h.tx||0})).slice(-30);}
+ else{const now=Date.now();
+  if(state.prevNet&&now>state.prevNet.t){const dt=(now-state.prevNet.t)/1000;
+   state.rateHist.push({rx:Math.max(0,((s.netRx||0)-state.prevNet.rx)/dt),
+    tx:Math.max(0,((s.netTx||0)-state.prevNet.tx)/dt)});
+   if(state.rateHist.length>30)state.rateHist.shift();}
+  state.prevNet={rx:s.netRx||0,tx:s.netTx||0,t:now};}
+ if(state.page==="dashboard")renderDashboard(true);
+ if(state.page==="core")updateCoreDynamic();
+ if(state.page==="service")updateServiceDynamic();}
+async function enterApp(){buildNav();gotoPage("dashboard");
+ try{await Promise.all([loadStatus(),loadNodes(),loadExits(),loadSettings()]);renderDashboard();}
+ catch(e){if(e.message!=="未登录")toast(e.message,"error");}}
+
+/* ================= 仪表盘 ================= */
+function renderDashboard(light){const s=state.status;const el=$("#page-dashboard");if(!s){
+ el.innerHTML='<div class="card"><div class="empty-state"><div class="e-title">正在加载…</div></div></div>';return;}
+ const memP=pct(s.memUsed,s.memTotal),diskP=pct(s.diskUsed,s.diskTotal),cpuP=Math.round(s.cpuPct||0);
+ const tcp=s.tcpConns||0,udp=s.udpConns||0,tot=tcp+udp;
+ const lastRate=state.rateHist[state.rateHist.length-1]||{rx:s.rxRate||0,tx:s.txRate||0};
+ const set=state.settings||{};
+ el.innerHTML=
+ '<div class="grid c4" style="margin-bottom:18px">'+
+  '<div class="stat-card"><div class="s-label">CPU 使用率</div><div class="s-value">'+cpuP+'%</div>'+
+   '<div class="s-sub">'+(s.cpuCores?s.cpuCores+" 核":"核心数未知")+
+   (s.loadAvg!=null?" · 负载 "+esc(Array.isArray(s.loadAvg)?s.loadAvg.join(" / "):s.loadAvg):"")+'</div>'+
+   '<div class="bar"><i style="width:'+cpuP+'%"></i></div></div>'+
+  '<div class="stat-card"><div class="s-label">内存</div><div class="s-value">'+memP+'%</div>'+
+   '<div class="s-sub">已用 '+fmtBytes(s.memUsed)+" / 共 "+fmtBytes(s.memTotal)+'</div>'+
+   '<div class="bar"><i class="green" style="width:'+memP+'%"></i></div></div>'+
+  '<div class="stat-card"><div class="s-label">磁盘</div><div class="s-value">'+diskP+'%</div>'+
+   '<div class="s-sub">已用 '+fmtBytes(s.diskUsed)+" / 共 "+fmtBytes(s.diskTotal)+'</div>'+
+   '<div class="bar"><i class="orange" style="width:'+diskP+'%"></i></div></div>'+
+  '<div class="stat-card"><div class="s-label">系统运行时间</div><div class="s-value" style="font-size:22px;padding-top:4px">'+
+   fmtUptime(s.sysUptimeSec!=null?s.sysUptimeSec:s.uptimeSec)+'</div>'+
+   '<div class="s-sub">'+esc(s.osInfo||"系统信息未知")+"<br>面板已运行 "+fmtUptime(s.uptimeSec)+"</div></div></div>"+
+ '<div class="grid c2">'+
+  '<div class="card"><div class="card-head"><h3>sing-box 核心</h3>'+
+   '<span class="pill '+(s.coreRunning?"ok":"bad")+'"><span class="dot"></span>'+
+   (s.coreRunning?"运行中":"未运行")+"</span></div>"+
+   '<div class="kv"><span>当前版本</span><b>'+esc(s.coreVersion||"未知")+"</b></div>"+
+   '<div class="kv"><span>最新稳定版</span><b>'+esc(s.latestCoreVersion||"未检测")+
+   (s.coreHasUpdate?' <span class="pill warn">有新版</span>':"")+"</b></div>"+
+   '<div class="kv"><span>节点</span><b>'+(s.nodeCount!=null?s.nodeCount:state.nodes.length)+" 个"+
+   (s.enabledNodeCount!=null?" · 启用 "+s.enabledNodeCount:"")+"</b></div>"+
+   '<div class="btn-row"><button class="btn primary" id="dashCoreRestart">重启核心</button>'+
+   '<button class="btn" id="dashCoreStop">停止</button>'+
+   '<button class="btn" id="dashGoLogs">查看日志</button></div></div>'+
+  '<div class="card"><div class="card-head"><h3>核心自动更新</h3>'+
+   '<span class="pill '+(set.coreAutoUpdate?"ok":"")+'">'+(set.coreAutoUpdate?"已开启":"已关闭")+"</span></div>"+
+   '<div class="switch-row"><div class="sr-text"><b>自动更新核心</b>'+
+   '<span>仅更新到最新稳定版，更新前校验配置，失败自动回滚</span></div>'+
+   switchHTML("dashAutoUpdate",!!set.coreAutoUpdate)+"</div>"+
+   '<div class="kv"><span>检查间隔</span><b>'+(set.coreUpdateIntervalHours||24)+" 小时</b></div>"+
+   '<div class="kv"><span>上次检查</span><b>'+fmtTime(s.lastCoreCheck)+"</b></div></div></div>"+
+ '<div class="grid c2">'+
+  '<div class="card"><h3>当前连接</h3><div class="card-sub">全部节点当前连接数</div>'+
+   '<div class="conn-big">'+tot+'</div><div class="conn-split">'+
+   "<div><b>"+tcp+"</b><span>TCP</span></div><div><b>"+udp+"</b><span>UDP</span></div></div>"+
+   '<div class="ratio-bar"><i style="background:var(--accent);width:'+(tot?tcp/tot*100:0)+'%"></i>'+
+   '<i style="background:var(--teal);width:'+(tot?udp/tot*100:0)+'%"></i></div>'+
+   '<div class="chart-legend"><span><i style="background:var(--accent)"></i>TCP</span>'+
+   '<span><i style="background:var(--teal)"></i>UDP</span></div></div>'+
+  '<div class="card"><h3>流量统计</h3><div class="card-sub">服务器网卡累计流量</div>'+
+   '<div class="kv"><span>↑ 上行合计</span><b>'+fmtBytes(s.trafficUp!=null?s.trafficUp:s.netTx)+"</b></div>"+
+   '<div class="kv"><span>↓ 下行合计</span><b>'+fmtBytes(s.trafficDown!=null?s.trafficDown:s.netRx)+"</b></div>"+
+   '<div class="kv"><span>当前上行速率</span><b>'+fmtRate(s.txRate!=null?s.txRate:lastRate.tx)+"</b></div>"+
+   '<div class="kv"><span>当前下行速率</span><b>'+fmtRate(s.rxRate!=null?s.rxRate:lastRate.rx)+"</b></div></div></div>"+
+ '<div class="card"><div class="card-head"><h3>实时速率（最近 60 秒）</h3>'+
+  '<span class="pill info">↓ '+fmtRate(lastRate.rx)+'</span><span class="pill ok">↑ '+fmtRate(lastRate.tx)+"</span></div>"+
+  '<canvas id="rateChart"></canvas><div class="chart-legend">'+
+  '<span><i style="background:var(--accent)"></i>下行</span>'+
+  '<span><i style="background:var(--green-d)"></i>上行</span></div></div>';
+ $("#dashCoreRestart").onclick=()=>coreAction("core/restart","核心已重启");
+ $("#dashCoreStop").onclick=()=>confirmModal("停止核心","停止后全部节点将无法连接，确定停止 sing-box 核心？",
+  "停止",async()=>{await coreAction("core/stop","核心已停止");},true);
+ $("#dashGoLogs").onclick=()=>gotoPage("service");
+ $("#dashAutoUpdate").onchange=async e=>{try{
+   await saveSettings({coreAutoUpdate:e.target.checked});
+   if(state.settings)state.settings.coreAutoUpdate=e.target.checked;
+   toast(e.target.checked?"核心自动更新已开启":"核心自动更新已关闭","ok");renderDashboard(true);}
+  catch(err){toast(err.message,"error");e.target.checked=!e.target.checked;}};
+ drawRateChart();}
+function drawRateChart(){const cv=$("#rateChart");if(!cv)return;
+ const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+ if(!w)return;cv.width=w*dpr;cv.height=h*dpr;
+ const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const data=state.rateHist;const pad={l:6,r:6,t:10,b:16};
+ ctx.strokeStyle="#e5e9f0";ctx.lineWidth=1;
+ for(let i=0;i<=3;i++){const y=pad.t+(h-pad.t-pad.b)*i/3;
+  ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();}
+ ctx.fillStyle="#8b96a8";ctx.font="11px sans-serif";
+ ctx.fillText("60 秒前",pad.l,h-3);const t="现在";ctx.fillText(t,w-pad.r-ctx.measureText(t).width,h-3);
+ if(data.length<2){ctx.fillText("数据采集中…",pad.l+4,pad.t+14);return;}
+ const max=Math.max(1024,...data.map(d=>Math.max(d.rx,d.tx)))*1.15;
+ ctx.fillText(fmtRate(max/1.15),pad.l+2,pad.t+2);
+ const line=(key,color,fill)=>{ctx.beginPath();
+  data.forEach((d,i)=>{const x=pad.l+(w-pad.l-pad.r)*i/29;
+   const y=pad.t+(h-pad.t-pad.b)*(1-d[key]/max);
+   i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.lineJoin="round";ctx.stroke();
+  if(fill){ctx.lineTo(pad.l+(w-pad.l-pad.r)*(data.length-1)/29,h-pad.b);
+   ctx.lineTo(pad.l,h-pad.b);ctx.closePath();ctx.fillStyle=fill;ctx.fill();}};
+ line("rx","#5e81ac","rgba(94,129,172,.13)");line("tx","#7fa463","rgba(127,164,99,.13)");}
+async function coreAction(path,okMsg){try{const d=await api(path,{method:"POST",body:{}});
+  if(d&&d.ok===false)throw new Error(d.message||"操作失败");
+  toast((d&&d.message)||okMsg,"ok");await loadStatus();return d;}
+ catch(e){toast(e.message,"error");throw e;}}
+
+/* ================= 节点管理 ================= */
+function renderNodes(){const el=$("#page-nodes");const s=state.status||{},set=state.settings||{};
+ const q=state.nodeSearch.toLowerCase();
+ const list=state.nodes.filter(n=>!q||n.name.toLowerCase().includes(q)||
+  protoName(n.protocol).toLowerCase().includes(q)||String(n.port).includes(q));
+ const listening=state.nodes.filter(n=>n.enabled).length;
+ el.innerHTML=
+ '<div class="toolbar"><div class="search-box">'+ICONS.search+
+  '<input id="nodeSearch" placeholder="搜索名称 / 协议 / 端口" value="'+esc(state.nodeSearch)+'"></div>'+
+  '<div class="spacer"></div><button class="btn" id="batchBtn">批量创建</button>'+
+  '<button class="btn primary" id="addNodeBtn">＋ 添加节点</button></div>'+
+ '<div class="hint-line">共 <b>'+state.nodes.length+'</b> 个节点 · 监听中 <b>'+listening+
+  '</b> 个 · 端口池 <b>'+esc(set.portPool||"10000-60000")+'</b>'+
+  (set.poolFree!=null?' · 空闲 <b>'+set.poolFree+'</b> 个':"")+"</div>"+
+ (state.nodes.length===0?
+  '<div class="table-wrap"><div class="empty-state"><div class="e-title">暂无节点</div>'+
+  "<p>还没有创建任何节点。<br>点击「添加节点」创建第一个节点，或用「批量创建」一次建多个。</p></div></div>":
+  '<div class="table-wrap"><table><thead><tr><th>启用</th><th>名称</th><th>协议</th><th>端口</th>'+
+  "<th>连接 TCP/UDP</th><th>流量 ↑/↓</th><th>操作</th></tr></thead><tbody>"+
+  (list.length?list.map(n=>"<tr>"+
+   '<td><label class="switch"><input type="checkbox" data-toggle="'+n.id+'"'+(n.enabled?" checked":"")+'><i></i></label></td>'+
+   '<td><div class="cell-name">'+esc(n.name)+'</div><div class="cell-sub">'+esc(protoName(n.protocol))+
+    " · "+n.port+" · 出口 "+esc(n.exitName||exitNameOf(n.exitId))+"</div></td>"+
+   "<td>"+esc(protoName(n.protocol))+"</td><td>"+n.port+"</td>"+
+   "<td>"+(n.tcp||0)+" / "+(n.udp||0)+"</td>"+
+   "<td>"+(n.trafficAvailable===false||n.trafficUp==null?"—":
+     "↑ "+fmtBytes(n.trafficUp)+" · ↓ "+fmtBytes(n.trafficDown))+"</td>"+
+   '<td><div class="row-actions">'+
+    '<button class="icon-btn" data-qr="'+n.id+'" title="二维码 / 链接">'+ICONS.qr+"</button>"+
+    '<button class="icon-btn" data-edit="'+n.id+'" title="编辑">'+ICONS.edit+"</button>"+
+    '<button class="icon-btn danger" data-del="'+n.id+'" title="删除">'+ICONS.trash+"</button>"+
+   "</div></td></tr>").join(""):
+   '<tr><td colspan="7"><div class="empty-state"><div class="e-title">没有匹配的节点</div>'+
+   "<p>换个关键词试试。</p></div></td></tr>")+
+  "</tbody></table></div>");
+ const si=$("#nodeSearch");si.oninput=()=>{state.nodeSearch=si.value;const v=si.value;
+  renderNodes();const n2=$("#nodeSearch");n2.focus();n2.setSelectionRange(v.length,v.length);};
+ $("#addNodeBtn").onclick=()=>openNodeModal(null);
+ $("#batchBtn").onclick=openBatchModal;
+ $$("[data-toggle]").forEach(c=>c.onchange=async()=>{try{
+   await api("nodes/"+encodeURIComponent(c.dataset.toggle)+"/toggle",{method:"POST",body:{}});
+   toast(c.checked?"节点已启用":"节点已停用","ok");await loadNodes();renderNodes();}
+  catch(e){toast(e.message,"error");c.checked=!c.checked;}});
+ $$("[data-qr]").forEach(b=>b.onclick=()=>{const n=state.nodes.find(x=>x.id===b.dataset.qr);
+  if(n)showQR(n.name,n.link);});
+ $$("[data-edit]").forEach(b=>b.onclick=()=>{const n=state.nodes.find(x=>x.id===b.dataset.edit);
+  if(n)openNodeModal(n);});
+ $$("[data-del]").forEach(b=>b.onclick=()=>{const n=state.nodes.find(x=>x.id===b.dataset.del);
+  confirmModal("删除节点","确定删除节点「"+n.name+"」？删除后该节点链接立即失效。","删除",async()=>{
+   await api("nodes/"+encodeURIComponent(n.id),{method:"DELETE"});
+   toast("节点已删除","ok");await loadNodes();renderNodes();},true);});}
+function showQR(name,link){openModal(name+' · 二维码 / 链接',
+ '<div class="qr-wrap"><canvas id="qrCanvas" width="220" height="220"></canvas></div>'+
+ '<div class="link-box"><input class="input" id="qrLink" readonly value="'+esc(link||"")+'">'+
+ '<button class="btn primary" id="qrCopy">复制链接</button></div>'+
+ '<p style="font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.7">用客户端扫码或粘贴链接导入即可连接。</p>',
+ {footer:'<button class="btn" id="modalCancel">关闭</button>'});
+ drawQR($("#qrCanvas"),link||"");
+ $("#qrCopy").onclick=()=>doCopy(link||"","链接已复制");}
+function drawQR(canvas,text){if(!canvas)return;const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,220,220);
+ try{const qr=qrcode(0,"M");qr.addData(text);qr.make();
+  const n=qr.getModuleCount(),cell=Math.floor(204/n),off=Math.floor((220-cell*n)/2);
+  ctx.fillStyle="#2e3440";
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))
+   ctx.fillRect(off+c*cell,off+r*cell,cell,cell);}
+ catch(e){ctx.fillStyle="#bf616a";ctx.font="13px sans-serif";
+  ctx.fillText("链接过长，二维码生成失败",28,110);}}
+function exitOptions(sel){const list=state.exits.length?state.exits:
+ [{id:"direct",name:"直连"},{id:"block",name:"阻断"}];
+ return list.map(e=>'<option value="'+e.id+'"'+(e.id===sel?" selected":"")+">"+
+  esc(e.name)+"（"+exitTypeName(e.type)+"）</option>").join("");}
+const REALITY=p=>p==="vless-reality"||p==="any-reality";
+const WS=p=>p==="vless-ws"||p==="trojan-ws";
+function nodeFieldVisibility(p){return{
+ uuid:["vless-reality","vless-ws","vless-grpc","vless-tcp"].includes(p),
+ password:["trojan-ws","anytls","any-reality","hysteria2","shadowsocks","socks5"].includes(p),
+ username:p==="socks5",
+ sni:["vless-ws","trojan-ws","vless-grpc","anytls","hysteria2"].includes(p),
+ reality:REALITY(p),ws:WS(p),grpc:p==="vless-grpc",
+ anytls:p==="anytls",hy2:p==="hysteria2",ss:p==="shadowsocks",
+ flow:p==="vless-reality"||p==="vless-tcp"};}
+function openNodeModal(node){const editing=!!node;const n=node||{};
+ const proto=n.protocol||"vless-reality";
+ const serverIP=(state.status&&(state.status.serverIP4||state.status.serverIP6))||"";
+ openModal(editing?"编辑节点":"添加节点",
+  field("节点名称",inp("nf_name",n.name,"留空自动命名"))+
+  '<div class="row2">'+field("协议",'<select class="input" id="nf_protocol"'+(editing?" disabled":"")+">"+
+   PROTOCOLS.map(p=>'<option value="'+p[0]+'"'+(p[0]===proto?" selected":"")+">"+p[1]+"</option>").join("")+
+   "</select>",editing?"协议创建后不可更改":"")+
+  field("出口",'<select class="input" id="nf_exit">'+exitOptions(n.exitId||"direct")+"</select>",
+   "换出口不改变节点链接")+"</div>"+
+  '<div class="field"><label>端口</label>'+segHTML("nf_portMode",
+   [["auto","自动随机"],["manual","手动填写"]],editing?"manual":"auto")+
+   '<div id="nf_portAuto" style="margin-top:10px"><div class="port-draw"><span style="color:var(--muted);font-size:12.5px">抽中端口</span><b id="nf_drawn">抽取中…</b>'+
+   '<button class="btn sm" id="nf_reroll" type="button">重新随机</button></div></div>'+
+   '<div id="nf_portManual" style="margin-top:10px" class="hidden">'+
+   inp("nf_port",n.port||"","1–65535","number")+"</div></div>"+
+  field("服务器地址",'<input class="input" id="nf_server" readonly value="'+
+   esc(serverIP||"自动检测中")+'">',"节点链接中的服务器地址，自动检测本机公网 IP")+
+  '<div id="nf_dynamic"></div>',
+  {wide:true,okText:editing?"保存":"创建节点",onOk:async()=>{
+   const p=val("nf_protocol")||proto;
+   const body={name:val("nf_name"),protocol:p,exitId:val("nf_exit"),
+    port:segVal("nf_portMode")==="auto"?num("nf_drawnVal"):num("nf_port"),
+    uuid:val("nf_uuid"),password:val("nf_password"),username:val("nf_username"),
+    sni:val("nf_sni"),wsPath:val("nf_wsPath"),wsHost:val("nf_wsHost"),
+    grpcService:val("nf_grpcService"),privateKey:val("nf_privateKey"),
+    publicKey:val("nf_publicKey"),shortId:val("nf_shortId"),method:val("nf_method"),
+    shadowtls:checked("nf_shadowtls"),shadowtlsPassword:val("nf_shadowtlsPassword"),
+    shadowtlsVersion:num("nf_shadowtlsVersion")||3,
+    obfs:checked("nf_obfs"),obfsPassword:val("nf_obfsPassword"),
+    realityDest:val("nf_realityDest"),flow:val("nf_flow"),fingerprint:val("nf_fingerprint"),
+    spiderX:val("nf_spiderX"),alpn:val("nf_alpn"),anytlsPadding:val("nf_anytlsPadding"),
+    certMode:val("nf_certMode"),
+    hy2UpMbps:num("nf_hy2Up"),hy2DownMbps:num("nf_hy2Down"),hy2HopPorts:val("nf_hy2Hop")};
+   if(REALITY(p)&&body.realityDest&&!body.sni)body.sni=body.realityDest;
+   if(editing){const d=await api("nodes/"+encodeURIComponent(n.id),{method:"PUT",body});
+    closeModal();toast("节点已保存","ok");await loadNodes();renderNodes();
+    if(d.node&&d.node.link)showQR(d.node.name,d.node.link);}
+   else{const d=await api("nodes",{method:"POST",body});
+    closeModal();toast("节点创建成功","ok");await loadNodes();renderNodes();
+    const created=d.node||state.nodes[state.nodes.length-1];
+    if(created)showQR(created.name,created.link);}}});
+ /* 隐藏字段存抽中端口 */
+ const hid=document.createElement("input");hid.type="hidden";hid.id="nf_drawnVal";
+ $("#nf_portAuto").appendChild(hid);
+ const draw=async()=>{const el=$("#nf_drawn");if(!el)return;el.textContent="抽取中…";
+  try{const p=await randomPort();const e2=$("#nf_drawn");if(e2)e2.textContent=p||"—";hid.value=p||"";}
+  catch(e){const e2=$("#nf_drawn");if(e2)e2.textContent="抽取失败";}};
+ $("#nf_reroll").onclick=draw;draw();
+ bindSeg("nf_portMode",v=>{$("#nf_portAuto").classList.toggle("hidden",v!=="auto");
+  $("#nf_portManual").classList.toggle("hidden",v!=="manual");});
+ if(editing){$("#nf_portAuto").classList.add("hidden");$("#nf_portManual").classList.remove("hidden");}
+ const renderDyn=()=>{const p=$("#nf_protocol").value;const v=nodeFieldVisibility(p);
+  let h='<div class="form-section">连接参数（留空自动生成）</div><div class="row2">';
+  if(v.uuid)h+=field("UUID",inp("nf_uuid",n.uuid,"留空自动生成"));
+  if(v.username)h+=field("用户名",inp("nf_username",n.username,"留空自动生成"));
+  if(v.password)h+=field("密码",inp("nf_password",n.password,"留空自动生成"));
+  if(v.sni)h+=field("SNI（域名）",inp("nf_sni",n.sni,"留空使用默认域名"));
+  h+="</div>";
+  if(v.reality)h+='<div class="form-section">Reality 参数</div><div class="row2">'+
+   field("目标站 dest（SNI）",inp("nf_realityDest",n.realityDest||n.sni,"如 www.microsoft.com"))+
+   field("short_id",inp("nf_shortId",n.shortId,"留空自动生成"))+
+   field("私钥",inp("nf_privateKey",n.privateKey,"留空自动生成"))+
+   field("公钥",inp("nf_publicKey",n.publicKey,"留空自动生成"))+
+   (v.flow?field("flow",'<select class="input" id="nf_flow"><option value="">无</option>'+
+     '<option value="xtls-rprx-vision"'+(n.flow==="xtls-rprx-vision"?" selected":"")+
+     ">xtls-rprx-vision</option></select>"):"")+
+   field("指纹 fingerprint",'<select class="input" id="nf_fingerprint">'+
+    ["chrome","firefox","safari","ios","android","edge","random"].map(f=>
+     '<option'+((n.fingerprint||"chrome")===f?" selected":"")+">"+f+"</option>").join("")+"</select>")+
+   field("spiderX",inp("nf_spiderX",n.spiderX,"如 /"))+"</div>";
+  if(v.ws)h+='<div class="form-section">WebSocket / TLS 参数</div><div class="row2">'+
+   field("Host",inp("nf_wsHost",n.wsHost,"留空与 SNI 相同"))+
+   field("路径 Path",inp("nf_wsPath",n.wsPath,"留空自动生成"))+
+   field("证书模式",'<select class="input" id="nf_certMode">'+
+    [["insecure","自签证书（跳过验证）"],["verify","正式证书（验证）"]].map(o=>
+     '<option value="'+o[0]+'"'+((n.certMode||"insecure")===o[0]?" selected":"")+">"+o[1]+"</option>").join("")+"</select>")+
+   field("ALPN",inp("nf_alpn",n.alpn,"如 http/1.1"))+"</div>";
+  if(v.grpc)h+='<div class="form-section">gRPC 参数</div><div class="row2">'+
+   field("service name",inp("nf_grpcService",n.grpcService,"留空自动生成"))+
+   field("ALPN",inp("nf_alpn",n.alpn,"如 h2"))+"</div>";
+  if(v.flow&&!v.reality)h+='<div class="row2">'+
+   field("flow",'<select class="input" id="nf_flow"><option value="">无</option>'+
+    '<option value="xtls-rprx-vision"'+(n.flow==="xtls-rprx-vision"?" selected":"")+
+    ">xtls-rprx-vision</option></select>")+"</div>";
+  if(v.anytls)h+='<div class="form-section">AnyTLS 参数</div>'+
+   field("padding 填充方案",'<textarea class="input" id="nf_anytlsPadding" placeholder="留空使用默认填充方案">'+
+    esc(n.anytlsPadding||"")+"</textarea>");
+  if(v.hy2)h+='<div class="form-section">Hysteria2 参数</div><div class="row2">'+
+   field("上行带宽（Mbps）",inp("nf_hy2Up",n.hy2UpMbps||"","0 = 不限速","number"))+
+   field("下行带宽（Mbps）",inp("nf_hy2Down",n.hy2DownMbps||"","0 = 不限速","number"))+
+   field("端口跳跃",inp("nf_hy2Hop",n.hy2HopPorts,"如 20000-20100，留空不开启"))+
+   '<div class="field"><label>obfs 混淆</label><div class="switch-row" style="padding:2px 0">'+
+   "<span>开启 salamander 混淆</span>"+switchHTML("nf_obfs",!!n.obfs)+"</div></div>"+
+   '<div id="nf_obfsPwWrap" class="'+(n.obfs?"":"hidden")+'">'+
+   field("obfs 密码",inp("nf_obfsPassword",n.obfsPassword,"留空自动生成"))+"</div></div>";
+  if(v.ss)h+='<div class="form-section">Shadowsocks 参数</div><div class="row2">'+
+   field("加密方式",'<select class="input" id="nf_method">'+SS_METHODS.map(m=>
+    '<option'+((n.method||SS_METHODS[0])===m?" selected":"")+">"+m+"</option>").join("")+"</select>")+
+   '<div class="field"><label>ShadowTLS</label><div class="switch-row" style="padding:2px 0">'+
+   "<span>套一层 ShadowTLS</span>"+switchHTML("nf_shadowtls",!!n.shadowtls)+"</div></div></div>"+
+   '<div id="nf_stlsWrap" class="'+(n.shadowtls?"":"hidden")+'"><div class="row2">'+
+   field("ShadowTLS 版本",'<select class="input" id="nf_shadowtlsVersion">'+
+    [3,2,1].map(x=>'<option value="'+x+'"'+((n.shadowtlsVersion||3)===x?" selected":"")+">v"+x+"</option>").join("")+"</select>")+
+   field("ShadowTLS 密码",inp("nf_shadowtlsPassword",n.shadowtlsPassword,"留空自动生成"))+
+   field("ShadowTLS SNI",inp("nf_sni",n.sni,"如 www.microsoft.com"))+"</div></div>";
+  $("#nf_dynamic").innerHTML=h;
+  const ob=$("#nf_obfs");if(ob)ob.onchange=()=>$("#nf_obfsPwWrap").classList.toggle("hidden",!ob.checked);
+  const st=$("#nf_shadowtls");if(st)st.onchange=()=>$("#nf_stlsWrap").classList.toggle("hidden",!st.checked);};
+ $("#nf_protocol").onchange=renderDyn;renderDyn();}
+function openBatchModal(){openModal("批量创建节点",
+ '<div class="row2">'+field("协议",'<select class="input" id="bf_protocol">'+
+  PROTOCOLS.map(p=>'<option value="'+p[0]+'">'+p[1]+"</option>").join("")+"</select>")+
+ field("数量（2–20）",inp("bf_count",5,"2–20","number"))+"</div>"+
+ field("名称前缀",inp("bf_prefix","","如 node，生成 node-1、node-2…"))+
+ '<div class="field"><label>端口方式</label>'+segHTML("bf_portMode",
+  [["random","随机端口"],["manual","手动起始端口"]],"random")+
+  '<div id="bf_startWrap" class="hidden" style="margin-top:10px">'+
+  inp("bf_startPort","","起始端口，之后依次递增","number")+"</div></div>"+
+ field("出口",'<select class="input" id="bf_exit">'+exitOptions("direct")+"</select>",
+  "全部新节点共用这个出口，之后可逐个修改"),
+ {okText:"批量创建",onOk:async()=>{const count=num("bf_count");
+   if(count<2||count>20)throw new Error("数量需在 2–20 之间");
+   const mode=segVal("bf_portMode");
+   const d=await api("nodes/batch",{method:"POST",body:{protocol:val("bf_protocol"),
+    count,namePrefix:val("bf_prefix"),exitId:val("bf_exit"),portMode:mode,
+    startPort:mode==="manual"?num("bf_startPort"):0,sni:"",shadowtls:false,obfs:false}});
+   closeModal();toast("已创建 "+(d.nodes||[]).length+" 个节点","ok");
+   await loadNodes();renderNodes();showBatchResult(d.nodes||[]);}});
+ bindSeg("bf_portMode",v=>$("#bf_startWrap").classList.toggle("hidden",v!=="manual"));}
+function showBatchResult(nodes){openModal("批量创建结果 · "+nodes.length+" 个节点",
+ '<div class="link-list">'+nodes.map((n,i)=>'<div class="li"><span><b>'+esc(n.name)+"</b><br>"+
+  esc(n.link||"")+'</span><button class="icon-btn" data-copy-link="'+i+'" title="复制">'+
+  ICONS.copy+"</button></div>").join("")+"</div>",
+ {wide:true,footer:'<button class="btn" id="modalCancel">关闭</button>'+
+  '<button class="btn primary" id="copyAllLinks">复制全部链接</button>'});
+ $$("[data-copy-link]").forEach(b=>b.onclick=()=>doCopy(nodes[+b.dataset.copyLink].link||"","链接已复制"));
+ $("#copyAllLinks").onclick=()=>doCopy(nodes.map(n=>n.link).join("\n"),"全部链接已复制");}
+
+/* ================= 出口管理 ================= */
+function usedByCount(id){return state.nodes.filter(n=>(n.exitId||"direct")===id).length;}
+function renderExits(){const el=$("#page-exits");
+ const custom=state.exits.filter(e=>!e.builtin).length;
+ el.innerHTML=
+ '<div class="toolbar"><div class="hint-line" style="margin:0">共 <b>'+state.exits.length+
+  '</b> 个出口（内置 2 个 · 自定义 <b>'+custom+'</b> 个）</div><div class="spacer"></div>'+
+  '<button class="btn primary" id="addExitBtn">＋ 添加出口</button></div>'+
+ '<div class="table-wrap"><table><thead><tr><th>名称</th><th>类型</th><th>服务器</th>'+
+ "<th>使用节点数</th><th>测试结果</th><th>操作</th></tr></thead><tbody>"+
+ state.exits.map(e=>{const t=state.exitTests[e.id];
+  return "<tr>"+'<td><div class="cell-name">'+esc(e.name)+
+   (e.builtin?' <span class="pill">不可删</span>':"")+'</div>'+
+   (e.builtin?'<div class="cell-sub">'+(e.id==="direct"?"流量直接从本机发出":"流量直接丢弃，不发出")+"</div>":"")+"</td>"+
+   "<td>"+esc(exitTypeName(e.type))+"</td>"+
+   "<td>"+(e.builtin?"—":esc(e.server)+":"+e.serverPort)+"</td>"+
+   "<td>"+(e.usedBy!=null?e.usedBy:usedByCount(e.id))+"</td>"+
+   '<td id="exitTest-'+e.id+'">'+(t?esc(t):'<span style="color:var(--muted)">未测试</span>')+"</td>"+
+   '<td><div class="row-actions"><button class="btn sm" data-test-exit="'+e.id+'">测试</button>'+
+   (e.builtin?"":'<button class="icon-btn" data-edit-exit="'+e.id+'" title="编辑">'+ICONS.edit+"</button>"+
+    '<button class="icon-btn danger" data-del-exit="'+e.id+'" title="删除">'+ICONS.trash+"</button>")+
+   "</div></td></tr>";}).join("")+
+ "</tbody></table></div>"+
+ '<div class="card"><h3>出口怎么用</h3><div class="card-sub">出口决定节点的流量最终从哪里发出，换出口不改变节点链接，客户端不用重新导入。</div>'+
+ '<div class="steps">'+
+  '<div class="step"><div class="n">1</div><b>添加出口</b><p>粘贴已有的节点链接自动识别，或手动填写 SOCKS5 / HTTP / Shadowsocks / VLESS 等出口。</p></div>'+
+  '<div class="step"><div class="n">2</div><b>节点选出口</b><p>在「节点管理」添加或编辑节点时选择出口，默认走「直连」。</p></div>'+
+  '<div class="step"><div class="n">3</div><b>测试确认</b><p>点「测试」确认连通并查看出口 IP，确认流量确实从该出口发出。</p></div>'+
+ "</div></div>";
+ $("#addExitBtn").onclick=()=>openExitModal(null);
+ $$("[data-test-exit]").forEach(b=>b.onclick=()=>testExit(b.dataset.testExit,b));
+ $$("[data-edit-exit]").forEach(b=>b.onclick=()=>{
+  const e=state.exits.find(x=>x.id===b.dataset.editExit);if(e)openExitModal(e);});
+ $$("[data-del-exit]").forEach(b=>b.onclick=()=>{
+  const e=state.exits.find(x=>x.id===b.dataset.delExit);
+  confirmModal("删除出口","确定删除出口「"+e.name+"」？正在使用它的节点需先切换出口。","删除",async()=>{
+   await api("exits/"+encodeURIComponent(e.id),{method:"DELETE"});
+   toast("出口已删除","ok");await loadExits();renderExits();},true);});}
+async function testExit(id,btn){const cell=document.getElementById("exitTest-"+id);
+ if(btn){btn.disabled=true;btn.textContent="测试中…";}
+ if(cell)cell.textContent="测试中…";
+ try{const d=await api("exits/"+encodeURIComponent(id)+"/test",{method:"POST",body:{}});
+  let text;
+  if(d.ok){text="✓ 连通 · 出口 IP "+(d.ip||"未知")+(d.country?"（"+d.country+"）":"")+
+   (d.latencyMs!=null?" · "+d.latencyMs+" ms":"");}
+  else text="✗ 不通"+(d.error?"："+d.error:"");
+  state.exitTests[id]=text;if(cell)cell.textContent=text;
+  toast(text,d.ok?"ok":"error");}
+ catch(e){state.exitTests[id]="✗ "+e.message;if(cell)cell.textContent=state.exitTests[id];
+  toast(e.message,"error");}
+ finally{if(btn){btn.disabled=false;btn.textContent="测试";}}}
+function clientParseExitLink(link){try{const u=new URL(link.trim());
+ const scheme=u.protocol.replace(":","").toLowerCase();
+ const typeMap={socks:"socks5",socks5:"socks5",http:"http",https:"https",ss:"shadowsocks",
+  vless:"vless",trojan:"trojan",hysteria2:"hysteria2",hy2:"hysteria2",anytls:"anytls"};
+ const type=typeMap[scheme];if(!type)throw new Error("无法识别的链接类型");
+ const q=u.searchParams;let username="",password="",uuid="",method="";
+ if(type==="shadowsocks"){let user=decodeURIComponent(u.username||"");
+  if(user&&!u.password){try{user=atob(user.replace(/-/g,"+").replace(/_/g,"/"));}catch(_){}}
+  const i=user.indexOf(":");if(i>0){method=user.slice(0,i);password=user.slice(i+1);}}
+ else if(type==="vless"){uuid=decodeURIComponent(u.username||"");}
+ else{username=decodeURIComponent(u.username||"");
+  password=decodeURIComponent(u.password||"");
+  if((type==="trojan"||type==="hysteria2"||type==="anytls")&&!password){password=username;username="";}}
+ return{name:decodeURIComponent(u.hash.replace(/^#/,""))||"",type,
+  server:u.hostname,serverPort:+(u.port||443),username,password,uuid,method,
+  sni:q.get("sni")||q.get("peer")||u.hostname,wsPath:q.get("path")||"",
+  wsHost:q.get("host")||"",grpcService:q.get("serviceName")||""};}
+ catch(e){throw new Error("链接无法识别，请检查后重试");}}
+function exitFieldVisibility(t){return{
+ user:["socks5","http","https"].includes(t),
+ password:["socks5","http","https","shadowsocks","trojan","hysteria2","anytls"].includes(t),
+ uuid:t==="vless",method:t==="shadowsocks",
+ sni:["https","vless","trojan","hysteria2","anytls"].includes(t),
+ transport:["vless","trojan"].includes(t)};}
+function openExitModal(exit){const editing=!!exit;const e=exit||{};
+ openModal(editing?"编辑出口":"添加出口",
+  field("粘贴链接自动识别",'<textarea class="input" id="ef_link" placeholder="粘贴 vless://、trojan://、ss://、socks5:// 等链接，自动回填下方字段"></textarea>')+
+  '<div style="margin:-4px 0 14px"><button class="btn sm" id="ef_parse" type="button">识别并回填</button></div>'+
+  '<div class="row2">'+field("名称",inp("ef_name",e.name,"留空自动命名"))+
+  field("类型",'<select class="input" id="ef_type">'+EXIT_TYPES.map(t=>
+   '<option value="'+t[0]+'"'+((e.type||"socks5")===t[0]?" selected":"")+">"+t[1]+"</option>").join("")+"</select>")+"</div>"+
+  '<div class="row2">'+field("服务器地址",inp("ef_server",e.server,"域名或 IP"))+
+  field("端口",inp("ef_port",e.serverPort||"","1–65535","number"))+"</div>"+
+  '<div id="ef_dynamic"></div>',
+  {wide:true,okText:editing?"保存":"添加出口",onOk:async()=>{
+   const body={name:val("ef_name"),type:val("ef_type"),server:val("ef_server"),
+    serverPort:num("ef_port"),username:val("ef_username"),password:val("ef_password"),
+    uuid:val("ef_uuid"),method:val("ef_method"),sni:val("ef_sni"),
+    wsPath:val("ef_wsPath"),wsHost:val("ef_wsHost"),grpcService:val("ef_grpcService"),
+    link:val("ef_link")};
+   if(!body.server||!body.serverPort)throw new Error("请填写服务器地址和端口");
+   if(editing)await api("exits/"+encodeURIComponent(e.id),{method:"PUT",body});
+   else await api("exits",{method:"POST",body});
+   closeModal();toast(editing?"出口已保存":"出口已添加","ok");
+   await loadExits();renderExits();}});
+ const cur={};["username","password","uuid","method","sni","wsPath","wsHost","grpcService"]
+  .forEach(k=>cur[k]=e[k]||"");
+ const renderDyn=()=>{const t=$("#ef_type").value,v=exitFieldVisibility(t);let h='<div class="row2">';
+  if(v.user)h+=field("用户名",inp("ef_username",cur.username,"无认证可留空"));
+  if(v.password)h+=field("密码",inp("ef_password",cur.password,editing?"留空保持原密码":""));
+  if(v.uuid)h+=field("UUID",inp("ef_uuid",cur.uuid,""));
+  if(v.method)h+=field("加密方式",'<select class="input" id="ef_method">'+SS_METHODS.map(m=>
+   '<option'+((cur.method||SS_METHODS[0])===m?" selected":"")+">"+m+"</option>").join("")+"</select>");
+  if(v.sni)h+=field("SNI（域名）",inp("ef_sni",cur.sni,"留空与服务器地址相同"));
+  h+="</div>";
+  if(v.transport)h+='<div class="row2">'+field("WS Host",inp("ef_wsHost",cur.wsHost,"WS 传输时填写"))+
+   field("WS 路径",inp("ef_wsPath",cur.wsPath,"WS 传输时填写"))+
+   field("gRPC service name",inp("ef_grpcService",cur.grpcService,"gRPC 传输时填写"))+"</div>";
+  $("#ef_dynamic").innerHTML=h;};
+ const snapshot=()=>{["username","password","uuid","method","sni","wsPath","wsHost","grpcService"]
+  .forEach(k=>{const el=document.getElementById("ef_"+k);if(el)cur[k]=el.value;});};
+ $("#ef_type").onchange=()=>{snapshot();renderDyn();};renderDyn();
+ const doParse=async()=>{const link=val("ef_link");if(!link){toast("先粘贴链接","error");return;}
+  let d;if(apiCaps.noParse)d=clientParseExitLink(link);
+  else try{d=await api("exits/parse",{method:"POST",body:{link}});}
+  catch(err){if(isMissing(err)){apiCaps.noParse=true;d=clientParseExitLink(link);}else throw err;}
+  const f=d.exit||d;
+  if(f.name&&!val("ef_name"))$("#ef_name").value=f.name;
+  if(f.type)$("#ef_type").value=f.type;
+  if(f.server)$("#ef_server").value=f.server;
+  if(f.serverPort)$("#ef_port").value=f.serverPort;
+  ["username","password","uuid","method","sni","wsPath","wsHost","grpcService"]
+   .forEach(k=>{if(f[k]!=null)cur[k]=f[k];});
+  renderDyn();toast("已识别并回填，请核对后保存","ok");};
+ $("#ef_parse").onclick=async()=>{try{await doParse();}catch(e){toast(e.message,"error");}};
+ $("#ef_link").addEventListener("paste",()=>setTimeout(async()=>{
+  try{await doParse();}catch(e){}},60));}
+
+/* ================= DNS 设置 ================= */
+const DNS_CARDS=[["system","系统 DNS","使用服务器系统自带的解析，默认选项，无需额外配置。"],
+ ["cloudflare","Cloudflare DoH","加密解析（1.1.1.1），解析结果不被中间环节篡改。"],
+ ["google","Google DoH","加密解析（8.8.8.8），解析结果不被中间环节篡改。"]];
+function renderDNS(){const set=state.settings||{};state.dnsSel=set.dns||"system";
+ $("#page-dns").innerHTML=
+ '<div class="card"><h3>上游 DNS</h3><div class="card-sub">节点流量中的域名由这里选择的 DNS 解析。</div>'+
+ '<div class="dns-cards">'+DNS_CARDS.map(c=>
+  '<button class="dns-card'+(state.dnsSel===c[0]?" on":"")+'" data-dns="'+c[0]+'">'+
+  "<h4><span class=\"radio\"></span>"+c[1]+"</h4><p>"+c[2]+"</p></button>").join("")+"</div>"+
+ '<div class="row2">'+field("域名解析策略",'<select class="input" id="dnsStrategy">'+
+  [["prefer_ipv4","优先 IPv4"],["prefer_ipv6","优先 IPv6"],
+   ["ipv4_only","仅 IPv4"],["ipv6_only","仅 IPv6"]].map(o=>
+   '<option value="'+o[0]+'"'+((set.dnsStrategy||"prefer_ipv4")===o[0]?" selected":"")+">"+
+   o[1]+"（"+o[0]+"）</option>").join("")+"</select>")+
+ '<div class="field"><label>DNS 缓存</label><div class="switch-row" style="padding:2px 0">'+
+  "<span>缓存解析结果，加快重复访问</span>"+switchHTML("dnsCache",!!set.dnsCache)+"</div></div></div>"+
+ '<div class="btn-row"><button class="btn primary" id="dnsSave">保存并应用</button></div></div>';
+ $$("[data-dns]").forEach(b=>b.onclick=()=>{state.dnsSel=b.dataset.dns;
+  $$("[data-dns]").forEach(x=>x.classList.toggle("on",x===b));});
+ $("#dnsSave").onclick=async e=>{e.target.disabled=true;
+  try{await saveSettings({dns:state.dnsSel,dnsStrategy:val("dnsStrategy"),
+    dnsCache:checked("dnsCache")});
+   toast("DNS 设置已保存并应用","ok");await loadSettings();renderDNS();}
+  catch(err){toast(err.message,"error");}
+  finally{e.target.disabled=false;}};}
+
+/* ================= 核心管理 ================= */
+function intervalOptions(sel){return[[6,"6 小时"],[12,"12 小时"],[24,"24 小时"],[72,"3 天"]]
+ .map(o=>'<option value="'+o[0]+'"'+(+sel===o[0]?" selected":"")+">"+o[1]+"</option>").join("");}
+function renderCore(){const s=state.status||{},set=state.settings||{};
+ const log=Array.isArray(s.updateLog)?s.updateLog:[];
+ $("#page-core").innerHTML=
+ '<div class="grid c2">'+
+ '<div class="card"><div class="card-head"><h3>sing-box 核心</h3>'+
+  '<span class="pill '+(s.coreRunning?"ok":"bad")+'" id="coreStatePill"><span class="dot"></span>'+
+  (s.coreRunning?"运行中":"未运行")+"</span></div>"+
+  '<div class="kv"><span>当前版本</span><b id="coreVerNow">'+esc(s.coreVersion||"未知")+"</b></div>"+
+  '<div class="kv"><span>最新稳定版</span><b id="coreVerLatest">'+esc(s.latestCoreVersion||"未检测")+
+  (s.coreHasUpdate?' <span class="pill warn">有新版</span>':"")+"</b></div>"+
+  '<div class="kv"><span>更新策略</span><b>仅稳定版，不装预发布版</b></div>'+
+  '<div class="btn-row"><button class="btn" id="coreCheckBtn">检测新版</button>'+
+  '<button class="btn primary" id="coreUpdateBtn">一键更新</button>'+
+  '<button class="btn" id="coreRestartBtn">重启核心</button></div>'+
+  '<div class="result-box" id="coreResult"></div></div>'+
+ '<div class="card"><h3>后台自动更新</h3>'+
+  '<div class="card-sub">后台定时检测并更新核心，更新前校验配置，失败自动回滚到旧版。</div>'+
+  '<div class="switch-row"><div class="sr-text"><b>自动更新核心</b><span>仅更新到最新稳定版</span></div>'+
+  switchHTML("coreAutoUpdate",!!set.coreAutoUpdate)+"</div>"+
+  field("检查间隔",'<select class="input" id="coreInterval">'+
+   intervalOptions(set.coreUpdateIntervalHours||24)+"</select>")+
+  '<div class="kv"><span>上次检查</span><b>'+fmtTime(s.lastCoreCheck)+"</b></div>"+
+  '<div class="btn-row"><button class="btn primary" id="coreAutoSave">保存</button></div></div></div>'+
+ '<div class="card"><div class="card-head"><h3>IPv6</h3>'+
+  '<span class="pill '+(s.ipv6Enabled?"info":"warn")+'">当前'+(s.ipv6Enabled?"已开启":"已关闭")+"</span></div>"+
+  '<div class="switch-row"><div class="sr-text"><b>启用 IPv6</b>'+
+  "<span>开启后节点同时监听 IPv6，纯 IPv6 机器必须开启；切换会重启核心，现有连接会短暂中断</span></div>"+
+  switchHTML("coreIpv6",!!s.ipv6Enabled)+"</div>"+
+  '<div class="kv"><span>服务器 IPv4</span><b>'+esc(s.serverIP4||"未检测到")+"</b></div>"+
+  '<div class="kv"><span>服务器 IPv6</span><b>'+esc(s.serverIP6||"未检测到")+"</b></div></div>"+
+ '<div class="card"><h3>自动更新流程</h3><div class="card-sub">每一步都校验通过才切换，任何一步失败都保持旧版继续运行。</div>'+
+  '<div class="steps c4">'+
+  '<div class="step"><div class="n">1</div><b>检测新版</b><p>定时查询 sing-box 最新稳定版，与当前版本对比。</p></div>'+
+  '<div class="step"><div class="n">2</div><b>下载新版</b><p>下载对应架构的稳定版核心到临时位置，不动正在运行的旧版。</p></div>'+
+  '<div class="step"><div class="n">3</div><b>校验配置</b><p>用新版核心校验当前全部节点配置，校验不过直接放弃更新。</p></div>'+
+  '<div class="step"><div class="n">4</div><b>切换 / 回滚</b><p>校验通过才切换并重启核心；启动失败自动回滚旧版。</p></div>'+
+  "</div></div>"+
+ '<div class="card"><h3>更新日志</h3><div class="card-sub">核心检测与更新的记录。</div>'+
+  (log.length?'<div class="table-wrap" style="box-shadow:none;margin:0"><table style="min-width:0">'+
+   "<thead><tr><th>时间</th><th>结果</th></tr></thead><tbody>"+
+   log.map(l=>"<tr><td>"+esc(fmtTime(l.time))+"</td><td style=\"white-space:normal\">"+
+    esc(l.result||"")+"</td></tr>").join("")+"</tbody></table></div>":
+   '<div class="empty-state" style="padding:30px"><div class="e-title">暂无更新记录</div>'+
+   "<p>检测或更新核心后，记录会显示在这里。</p></div>")+"</div>";
+ $("#coreCheckBtn").onclick=async e=>{e.target.disabled=true;e.target.textContent="检测中…";
+  try{const d=await coreCheckUpdate();
+   const msg=d.message||(d.hasUpdate?"有新版 "+(d.latest||d.latestCoreVersion||""):"已是最新稳定版");
+   $("#coreResult").textContent=msg;toast(msg,"ok");await loadStatus();}
+  catch(err){$("#coreResult").textContent="检测失败："+err.message;toast(err.message,"error");}
+  finally{e.target.disabled=false;e.target.textContent="检测新版";}};
+ $("#coreUpdateBtn").onclick=()=>confirmModal("更新核心",
+  "将更新到最新稳定版：先校验配置，失败自动回滚。更新期间节点会短暂中断，确定更新？","一键更新",async()=>{
+   const d=await api("core/update",{method:"POST",body:{}});
+   if(d&&d.ok===false)throw new Error(d.message||"更新失败");
+   toast((d&&d.message)||"核心已更新","ok");await loadStatus();renderCore();});
+ $("#coreRestartBtn").onclick=()=>coreAction("core/restart","核心已重启");
+ $("#coreAutoSave").onclick=async e=>{e.target.disabled=true;
+  try{await saveSettings({coreAutoUpdate:checked("coreAutoUpdate"),
+    coreUpdateIntervalHours:num("coreInterval")});
+   toast("自动更新设置已保存","ok");await loadSettings();}
+  catch(err){toast(err.message,"error");}
+  finally{e.target.disabled=false;}};
+ $("#coreIpv6").onchange=e=>{const on=e.target.checked;e.target.checked=!on;
+  confirmModal(on?"开启 IPv6":"关闭 IPv6",
+   (on?"开启":"关闭")+" IPv6 会重启核心，现有连接会短暂中断，节点链接不变。确定切换？",
+   "确定切换",async()=>{await saveSettings({ipv6Enabled:on});
+    toast("IPv6 已"+(on?"开启":"关闭"),"ok");await loadStatus();renderCore();});};}
+function updateCoreDynamic(){const s=state.status;if(!s)return;
+ const p=$("#coreStatePill");if(p){p.className="pill "+(s.coreRunning?"ok":"bad");
+  p.innerHTML='<span class="dot"></span>'+(s.coreRunning?"运行中":"未运行");}
+ const v=$("#coreVerNow");if(v)v.textContent=s.coreVersion||"未知";}
+
+/* ================= 服务与日志 ================= */
+function renderService(){const s=state.status||{},set=state.settings||{};
+ $("#page-service").innerHTML=
+ '<div class="grid c2">'+
+ '<div class="card"><div class="card-head"><h3>服务控制</h3>'+
+  '<span class="pill '+(s.coreRunning?"ok":"bad")+'" id="svcStatePill"><span class="dot"></span>'+
+  (s.coreRunning?"核心运行中":"核心未运行")+"</span></div>"+
+  '<div class="kv"><span>核心版本</span><b>'+esc(s.coreVersion||"未知")+"</b></div>"+
+  '<div class="kv"><span>面板运行时间</span><b id="svcUptime">'+fmtUptime(s.uptimeSec)+"</b></div>"+
+  '<div class="btn-row"><button class="btn primary" id="svcRestart">重启核心</button>'+
+  '<button class="btn danger" id="svcStop">停止</button>'+
+  '<button class="btn" id="svcStart">启动</button></div></div>'+
+ '<div class="card"><h3>配置检查</h3><div class="card-sub">用核心校验当前全部节点与出口配置是否合法。</div>'+
+  '<div class="btn-row" style="margin-top:0"><button class="btn primary" id="checkConfigBtn">检查配置</button></div>'+
+  '<div class="result-box" id="checkConfigResult"></div></div></div>'+
+ '<div class="grid c2">'+
+ '<div class="card"><h3>定时重启</h3><div class="card-sub">按间隔自动重启核心，重启时现有连接会短暂中断。</div>'+
+  '<div class="switch-row"><div class="sr-text"><b>启用定时重启</b></div>'+
+  switchHTML("schedRestart",!!set.scheduledRestartEnabled)+"</div>"+
+  field("间隔（小时）",inp("schedHours",set.scheduledRestartHours||24,"如 24","number"))+
+  '<div class="btn-row"><button class="btn primary" id="schedSave">保存</button></div></div>'+
+ '<div class="card"><h3>时间诊断</h3><div class="card-sub">检查服务器时间与时区，时间偏差过大会影响部分协议握手。</div>'+
+  '<div class="btn-row" style="margin-top:0"><button class="btn primary" id="timeDiagBtn">开始诊断</button></div>'+
+  '<div class="result-box" id="timeDiagResult"></div></div></div>'+
+ '<div class="card"><div class="card-head"><h3>实时日志</h3>'+
+  '<span class="pill info">最新 200 行</span><span class="pill" id="logCount">0 行</span>'+
+  '<div style="flex:1"></div>'+
+  '<button class="btn sm" id="logPauseBtn">'+(state.logsPaused?"继续":"暂停")+"</button>"+
+  '<button class="btn sm" id="logClearBtn">清空显示</button>'+
+  '<button class="btn sm" id="logRefreshBtn">刷新</button></div>'+
+  '<div id="logbox">加载中…</div></div>';
+ $("#svcRestart").onclick=()=>coreAction("core/restart","核心已重启");
+ $("#svcStop").onclick=()=>confirmModal("停止核心","停止后全部节点将无法连接，确定停止？","停止",
+  async()=>{await coreAction("core/stop","核心已停止");},true);
+ $("#svcStart").onclick=()=>coreAction("core/start","核心已启动");
+ $("#checkConfigBtn").onclick=async e=>{e.target.disabled=true;e.target.textContent="检查中…";
+  const box=$("#checkConfigResult");
+  try{const d=await api("core/check-config",{method:"POST",body:{}});
+   box.textContent=(d.ok?"✓ 配置检查通过":"✗ 配置有问题")+(d.output?"\n"+d.output:"");
+   toast(d.ok?"配置检查通过":"配置有问题",d.ok?"ok":"error");}
+  catch(err){box.textContent="✗ "+err.message;toast(err.message,"error");}
+  finally{e.target.disabled=false;e.target.textContent="检查配置";}};
+ $("#schedSave").onclick=async e=>{e.target.disabled=true;
+  try{await saveSettings({scheduledRestartEnabled:checked("schedRestart"),
+    scheduledRestartHours:num("schedHours")||24});
+   toast("定时重启设置已保存","ok");await loadSettings();}
+  catch(err){toast(err.message,"error");}
+  finally{e.target.disabled=false;}};
+ $("#timeDiagBtn").onclick=async e=>{e.target.disabled=true;e.target.textContent="诊断中…";
+  const box=$("#timeDiagResult");
+  try{const d=await api("system/time-diagnose",{method:"POST",body:{}});
+   box.textContent="服务器时间："+(d.serverTime||"—")+"\n时区："+(d.timezone||"—")+
+    "\n系统运行时间："+fmtUptime(d.sysUptimeSec)+
+    "\n时间同步（NTP）："+(d.ntpOk?"正常":"未同步")+
+    (d.offsetMs!=null?"\n时钟偏差："+d.offsetMs+" ms":"")+
+    (d.error?"\n说明："+d.error:"");}
+  catch(err){box.textContent="✗ "+err.message;toast(err.message,"error");}
+  finally{e.target.disabled=false;e.target.textContent="开始诊断";}};
+ $("#logPauseBtn").onclick=e=>{state.logsPaused=!state.logsPaused;
+  e.target.textContent=state.logsPaused?"继续":"暂停";
+  toast(state.logsPaused?"日志已暂停刷新":"日志继续刷新","ok");
+  if(!state.logsPaused)loadLogs();};
+ $("#logClearBtn").onclick=()=>{state.logLines=[];paintLogs();};
+ $("#logRefreshBtn").onclick=()=>loadLogs();}
+function updateServiceDynamic(){const s=state.status;if(!s)return;
+ const p=$("#svcStatePill");if(p){p.className="pill "+(s.coreRunning?"ok":"bad");
+  p.innerHTML='<span class="dot"></span>'+(s.coreRunning?"核心运行中":"核心未运行");}
+ const u=$("#svcUptime");if(u)u.textContent=fmtUptime(s.uptimeSec);}
+async function loadLogs(){try{const d=await api("logs");
+  state.logLines=(d.lines||[]).slice(-200);paintLogs();}
+ catch(e){const b=$("#logbox");if(b)b.textContent="日志加载失败："+e.message;}}
+function paintLogs(){const b=$("#logbox");if(!b)return;
+ b.textContent=state.logLines.length?state.logLines.join("\n"):"暂无日志";
+ b.scrollTop=b.scrollHeight;
+ const c=$("#logCount");if(c)c.textContent=state.logLines.length+" 行";}
+
+/* ================= 面板设置 ================= */
+function renderSettings(){const set=state.settings||{},s=state.status||{};
+ const pool=parsePool(set.portPool||"10000-60000");
+ const usedInPool=state.nodes.filter(n=>pool.includes(n.port)).length;
+ const poolCount=set.poolCount!=null?set.poolCount:pool.length;
+ const poolFree=set.poolFree!=null?set.poolFree:Math.max(0,pool.length-usedInPool);
+ const installCmd="curl -fsSL https://raw.githubusercontent.com/Forlorn-zulpo/zu-ui/main/install.sh | sh";
+ $("#page-settings").innerHTML=
+ '<div class="grid c2">'+
+ '<div class="card"><h3>面板访问</h3><div class="card-sub">修改端口或路径后，面板地址随之变化，请用新地址重新打开。</div>'+
+  '<div class="field"><label>面板端口</label>'+segHTML("set_portMode",
+   [["auto","自动随机"],["manual","手动填写"]],"manual")+
+   '<div id="set_portAuto" class="hidden" style="margin-top:10px"><div class="port-draw">'+
+   '<span style="color:var(--muted);font-size:12.5px">抽中端口</span><b id="set_drawn">—</b>'+
+   '<button class="btn sm" id="set_reroll" type="button">重新随机</button></div></div>'+
+   '<div id="set_portManual" style="margin-top:10px">'+
+   inp("set_panelPort",set.panelPort||"","1–65535","number")+"</div></div>"+
+  field("访问路径",inp("set_panelPath",set.panelPath||"/zulpo","如 /zulpo"))+
+  '<div class="btn-row"><button class="btn primary" id="panelAccessSave">保存并应用</button></div></div>'+
+ '<div class="card"><h3>IPv6 / 账号安全</h3>'+
+  '<div class="switch-row"><div class="sr-text"><b>启用 IPv6</b>'+
+  "<span>切换会重启核心，现有连接会短暂中断</span></div>"+
+  switchHTML("set_ipv6",!!(set.ipv6Enabled!=null?set.ipv6Enabled:s.ipv6Enabled))+"</div>"+
+  field("账号",inp("set_username",set.username||"","登录用户名"))+
+  field("新密码",'<input class="input" id="set_password" type="password" autocomplete="new-password" placeholder="不改留空">')+
+  '<div class="btn-row"><button class="btn primary" id="accountSave">保存</button></div></div></div>'+
+ '<div class="card"><div class="card-head"><h3>可用端口池</h3>'+
+  '<span class="pill info">当前生效</span></div>'+
+  '<div class="card-sub">节点自动随机端口从这个池里抽。NAT 机器填服务商映射给你的端口。</div>'+
+  field("端口池",inp("set_portPool",set.portPool||"10000-60000","如 20000-20020 或 20001,20005,20009"),
+   "格式：范围 20000-20020、单个端口 20001,20005,20009，或混合 20000-20020,20025")+
+  '<div class="kv"><span>解析预览</span><b id="poolPreview"></b></div>'+
+  '<div class="btn-row"><button class="btn primary" id="poolSave">保存端口池</button>'+
+  '<button class="btn" id="poolReset">恢复默认（10000-60000）</button></div></div>'+
+ '<div class="grid c2">'+
+ '<div class="card"><h3>一键部署</h3>'+
+  '<div class="card-sub">在新服务器上执行下面一条命令即可安装。安装时可选固定模式（默认端口与路径）或手动模式（自己填端口、账号、密码、路径）。</div>'+
+  '<div class="cmd-box"><code id="installCmd">'+esc(installCmd)+'</code>'+
+  '<button class="btn" id="copyInstall">复制</button></div>'+
+  '<div class="kv" style="margin-top:10px"><span>固定模式</span><b>默认端口与路径，装完直接打开</b></div>'+
+  '<div class="kv"><span>手动模式</span><b>安装时自己填写端口 / 账号 / 密码 / 路径</b></div></div>'+
+ '<div class="card"><h3>备份 / 恢复</h3>'+
+  '<div class="card-sub">备份包含全部节点、出口与面板设置。恢复会覆盖当前数据，请谨慎操作。</div>'+
+  '<div class="btn-row" style="margin-top:0"><button class="btn primary" id="backupBtn">下载备份</button>'+
+  '<label class="btn" style="cursor:pointer">上传恢复文件'+
+  '<input type="file" id="restoreFile" accept=".json,application/json" class="hidden"></label></div>'+
+  '<div class="result-box" id="backupResult"></div></div></div>';
+ const hid=document.createElement("input");hid.type="hidden";hid.id="set_drawnVal";
+ $("#set_portAuto").appendChild(hid);
+ const draw=async()=>{const el=$("#set_drawn");if(!el)return;el.textContent="抽取中…";
+  try{const p=await randomPort();const e2=$("#set_drawn");if(e2)e2.textContent=p||"—";hid.value=p||"";}
+  catch(e){const e2=$("#set_drawn");if(e2)e2.textContent="抽取失败";}};
+ $("#set_reroll").onclick=draw;
+ bindSeg("set_portMode",v=>{$("#set_portAuto").classList.toggle("hidden",v!=="auto");
+  $("#set_portManual").classList.toggle("hidden",v!=="manual");
+  if(v==="auto"&&!hid.value)draw();});
+ const paintPool=()=>{const list=parsePool(val("set_portPool"));
+  const used=state.nodes.filter(n=>list.includes(n.port)).length;
+  $("#poolPreview").textContent="共 "+list.length+" 个端口 · 空闲 "+
+   Math.max(0,list.length-used)+" 个"+
+   (list.length?" · 范围 "+list.reduce((a,b)=>Math.min(a,b))+"–"+list.reduce((a,b)=>Math.max(a,b)):"");};
+ paintPool();$("#set_portPool").oninput=paintPool;
+ const afterAccessChange=(newPort,newPath)=>{
+  const curPort=+location.port||(location.protocol==="https:"?443:80);
+  const curPath=location.pathname.replace(/\/$/,"");
+  if((newPort&&newPort!==curPort)||(newPath&&newPath!==curPath)){
+   const url=location.protocol+"//"+location.hostname+":"+(newPort||curPort)+
+    (newPath||curPath)+"/";
+   openModal("面板地址已变更",
+    '<p style="line-height:1.8">新地址：<b style="word-break:break-all">'+esc(url)+
+    "</b><br>点击确定后跳转到新地址，请重新登录。</p>",
+    {okText:"跳转到新地址",footer:null,onOk:null});
+   $(".modal-foot")?.remove();
+   const foot=document.createElement("div");foot.className="modal-foot";
+   foot.innerHTML='<button class="btn primary" id="jumpBtn">跳转到新地址</button>';
+   $(".modal").appendChild(foot);
+   $("#jumpBtn").onclick=()=>{location.href=url;};
+   setTimeout(()=>{location.href=url;},4000);}
+  else toast("面板访问设置已保存","ok");};
+ $("#panelAccessSave").onclick=async e=>{e.target.disabled=true;
+  const port=segVal("set_portMode")==="auto"?num("set_drawnVal"):num("set_panelPort");
+  const path=val("set_panelPath")||"/zulpo";
+  try{const d=await savePanelAccess({panelPort:port,panelPath:path,
+    username:set.username||"",password:""});
+   afterAccessChange(d.newPort||d.panelPort||port,d.newPath||d.panelPath||path);}
+  catch(err){toast(err.message,"error");}
+  finally{e.target.disabled=false;}};
+ $("#accountSave").onclick=async e=>{e.target.disabled=true;
+  try{const pw=$("#set_password").value;
+   const d=await savePanelAccess({panelPort:set.panelPort,panelPath:set.panelPath,
+    username:val("set_username"),password:pw});
+   await saveSettings({ipv6Enabled:checked("set_ipv6")});
+   toast("账号安全设置已保存"+(pw?"，请用新密码重新登录":""),"ok");
+   await Promise.all([loadSettings(),loadStatus()]);renderSettings();}
+  catch(err){toast(err.message,"error");}
+  finally{e.target.disabled=false;}};
+ $("#set_ipv6").onchange=e=>{/* 与账号一起保存，此处仅提示 */};
+ $("#poolSave").onclick=async e=>{e.target.disabled=true;
+  try{if(!parsePool(val("set_portPool")).length)throw new Error("端口池格式不合法");
+   await saveSettings({portPool:val("set_portPool")});
+   toast("端口池已保存","ok");await loadSettings();renderSettings();}
+  catch(err){toast(err.message,"error");}
+  finally{e.target.disabled=false;}};
+ $("#poolReset").onclick=()=>{$("#set_portPool").value="10000-60000";paintPool();
+  toast("已填入默认端口池，点「保存端口池」生效","ok");};
+ $("#copyInstall").onclick=()=>doCopy(installCmd,"部署命令已复制");
+ $("#backupBtn").onclick=async e=>{e.target.disabled=true;
+  try{let blob=null;
+   try{const res=await fetch("api/backup");
+    if(res.ok)blob=await res.blob();else throw new Error("HTTP "+res.status);}
+   catch(err){const data={exportedAt:new Date().toISOString(),settings:state.settings,
+     nodes:state.nodes,exits:state.exits};
+    blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});}
+   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+   a.download="zu-ui-backup-"+new Date().toISOString().slice(0,10)+".json";
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+   $("#backupResult").textContent="✓ 备份已下载，请妥善保存。";toast("备份已下载","ok");}
+  catch(err){toast(err.message,"error");}
+  finally{e.target.disabled=false;}};
+ $("#restoreFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  confirmModal("恢复备份","恢复将覆盖当前全部节点、出口与设置，确定继续？","确定恢复",async()=>{
+   const text=await f.text();let data;
+   try{data=JSON.parse(text);}catch(_){throw new Error("备份文件不是合法 JSON");}
+   const d=await api("backup/restore",{method:"POST",body:data});
+   const np=d.panelPort||d.newPort,npath=d.panelPath||d.newPath;
+   $("#backupResult").textContent="✓ 恢复完成。"+
+    (np?"面板端口："+np+"。":"")+(npath?"访问路径："+npath+"。":"")+
+    (d.username?"账号："+d.username+"。":"")+"请按新地址重新登录。";
+   toast("恢复完成","ok");
+   setTimeout(()=>{if(np||npath){
+    location.href=location.protocol+"//"+location.hostname+":"+
+     (np||location.port)+(npath||location.pathname.replace(/\/$/,""))+"/";}
+    else location.reload();},2500);},true);
+  e.target.value="";};}
+
+/* ================= 启动 / 轮询 ================= */
+$("#loginBtn").onclick=doLogin;
+["loginUser","loginPass"].forEach(id=>document.getElementById(id)
+ .addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();}));
+$("#logoutBtn").onclick=async()=>{try{await api("logout",{method:"POST",body:{}});}catch(e){}
+ showLogin();toast("已退出登录","ok");};
+window.addEventListener("resize",()=>{if(state.page==="dashboard")drawRateChart();});
+(async()=>{buildNav();$("#loginUser").value="";$("#loginPass").value="";
+ let hint=false;try{hint=!!localStorage.getItem("zu_logged");}catch(e){}
+ if(!hint){showLogin();return;}
+ try{await loadStatus();if(!state.loggedIn){showApp();await enterApp();}}
+ catch(e){if(!state.loggedIn)showLogin();}})();
+let polling=false;
+setInterval(async()=>{if(!state.loggedIn||document.hidden||polling)return;polling=true;
+ try{await loadStatus();
+  if(state.page==="nodes"&&!$("#modalRoot").innerHTML){await loadNodes();renderNodes();}
+  if(state.page==="service"&&!state.logsPaused)loadLogs();}
+ catch(e){}finally{polling=false;}},2000);
+
+</script>
+</body>
+</html>
