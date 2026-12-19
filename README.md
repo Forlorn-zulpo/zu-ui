@@ -16,15 +16,15 @@ curl -fsSL https://raw.githubusercontent.com/Forlorn-zulpo/zu-ui/main/install.sh
 
 安装完成访问：`http://服务器IP:8843/zulpo`（纯 IPv6 用 `http://[IPv6地址]:8843/zulpo`）。
 
-> 装完请立即修改默认密码（菜单 `6`），账号用菜单 `5` 修改。同时确保云厂商安全组/防火墙放行面板端口（默认 `8843/tcp`），节点端口也需自行放行。
+> 确保云厂商安全组/防火墙放行面板端口（默认 `8843/tcp`），节点端口也需自行放行。
 
 ## 本地包安装
 
 也可以把面板包上传到服务器，解压后运行安装脚本：
 
 ```sh
-tar -xzf zu-ui-1.0.4.tar.gz
-cd zu-ui-1.0.4
+tar -xzf zu-ui-1.0.5.tar.gz
+cd zu-ui-1.0.5
 sh install.sh
 ```
 

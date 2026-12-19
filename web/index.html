@@ -7,10 +7,12 @@
 <link rel="icon" href="data:,">
 <style>
 :root{
-  --side:#2e3440; --side2:#3b4252; --accent:#5e81ac; --accent2:#81a1c1;
-  --bg:#eceff4; --card:#ffffff; --text:#2e3440; --muted:#6b7686; --line:#d8dee9;
-  --green:#a3be8c; --green-d:#7fa463; --red:#bf616a; --yellow:#ebcb8b; --orange:#d08770;
-  --purple:#b48ead; --teal:#8fbcbb; --radius:12px;
+  --ink:#2e3440; --ink2:#4c566a; --muted:#7b88a1; --bg:#eceff4; --card:#fff;
+  --line:#d8dee9; --side:#2e3440; --side2:#3b4252; --accent:#5e81ac; --accent2:#81a1c1;
+  --frost:#88c0d0; --green:#5f9e6e; --greenbg:#e6f2e8; --red:#bf616a; --redbg:#f9e8ea;
+  --amber:#b07d2b; --amberbg:#faf0dc; --radius:12px;
+  --text:var(--ink); --green-d:var(--green); --yellow:#ebcb8b; --orange:#d9a441;
+  --purple:var(--accent2); --teal:var(--frost);
   --shadow:0 1px 3px rgba(46,52,64,.08),0 4px 14px rgba(46,52,64,.05);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -23,36 +25,30 @@ a{color:var(--accent)}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#c3ccd9;border-radius:4px}
 
 /* ---------- 登录 ---------- */
-#loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#2e3440 0%,#3b4252 55%,#434c5e 100%)}
+#loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#2e3440 0%,#3b4252 55%,#434c5e 100%)}
 .login-card{width:400px;max-width:100%;background:var(--card);border-radius:16px;padding:34px 32px 26px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:left}
-.brand-mark{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#eceff4;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+.brand-mark{width:46px;height:46px;border-radius:12px;background:var(--side);color:var(--frost);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;letter-spacing:-1px;margin-bottom:14px}
 .login-card h1{font-size:26px;font-weight:800;letter-spacing:.2px}
-.login-sub{color:var(--muted);margin:5px 0 24px;font-size:13px}
 .field{margin-bottom:14px}
-.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#434c5e}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink2)}
 .field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
-.input,select.input,textarea.input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fbfcfe;outline:none;transition:border-color .15s,box-shadow .15s}
-.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,129,172,.18);background:#fff}
+.input,select.input,textarea.input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,129,172,.16);background:#fff}
 textarea.input{resize:vertical;min-height:64px;line-height:1.5}
 .login-err{color:var(--red);font-size:13px;min-height:18px;margin:2px 0 8px}
-.login-features{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-.login-features .lf-title{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px;margin-bottom:10px}
-.login-features ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
-.login-features li{font-size:13px;color:#4c566a;display:flex;align-items:center;gap:7px}
-.login-features li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
 
 /* ---------- 按钮/控件 ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font-size:13.5px;font-weight:600;transition:all .15s;white-space:nowrap}
-.btn:hover{border-color:var(--accent2);color:var(--accent)}
+.btn:hover{border-color:var(--accent2);background:#f4f7fb}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:#4c6f96;color:#fff}
-.btn.danger{background:#fff;border-color:#e3b7bb;color:var(--red)}
-.btn.danger:hover{background:var(--red);color:#fff}
+.btn.primary:hover{background:#52739c;color:#fff}
+.btn.danger{background:#fff;border-color:#e5c3c7;color:var(--red)}
+.btn.danger:hover{background:var(--redbg);color:var(--red)}
 .btn.block{width:100%;padding:11px;font-size:15px}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.sm{padding:5px 11px;font-size:12.5px;border-radius:7px}
 .icon-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:#4c566a;transition:all .15s;flex:none}
-.icon-btn:hover{border-color:var(--accent2);color:var(--accent)}
+.icon-btn:hover{background:#eef2f7;color:var(--ink)}
 .icon-btn.danger:hover{border-color:var(--red);color:var(--red)}
 .icon-btn svg{width:16px;height:16px}
 .switch{position:relative;display:inline-block;width:48px;height:28px;flex:none;vertical-align:middle}
@@ -61,15 +57,15 @@ textarea.input{resize:vertical;min-height:64px;line-height:1.5}
 .switch i::before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .switch input:checked+i{background:var(--green-d)}
 .switch input:checked+i::before{transform:translateX(20px)}
-.seg{display:inline-flex;background:#e5e9f0;border-radius:9px;padding:3px;gap:2px}
-.seg button{border:none;background:transparent;padding:6px 14px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted);transition:all .15s}
+.seg{display:inline-flex;background:#e3e9f2;border-radius:9px;padding:3px;gap:2px}
+.seg button{border:none;background:transparent;padding:6px 14px;border-radius:7px;font-size:13px;font-weight:600;color:var(--ink2);transition:all .15s}
 .seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(46,52,64,.15)}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:2.5px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#e5e9f0;color:#4c566a;white-space:nowrap}
-.pill .dot{width:7px;height:7px;border-radius:50%;background:#aab4c4}
-.pill.ok{background:#e6efdd;color:#5b7a45}.pill.ok .dot{background:var(--green-d)}
-.pill.bad{background:#f6e1e3;color:#a03d47}.pill.bad .dot{background:var(--red)}
-.pill.info{background:#dde7f2;color:#41618a}.pill.info .dot{background:var(--accent)}
-.pill.warn{background:#f7ecd2;color:#8a6d2f}.pill.warn .dot{background:#d9a93f}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2.5px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#e3e9f2;color:var(--ink2);white-space:nowrap}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#a9b4c6}
+.pill.ok{background:var(--greenbg);color:#3d7a4c}.pill.ok .dot{background:var(--green-d)}
+.pill.bad{background:var(--redbg);color:var(--red)}.pill.bad .dot{background:var(--red)}
+.pill.info{background:#e2ebf5;color:#41618c}.pill.info .dot{background:var(--accent)}
+.pill.warn{background:var(--amberbg);color:var(--amber)}.pill.warn .dot{background:#d9a441}
 .switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
 .switch-row .sr-text b{display:block;font-size:14px}
 .switch-row .sr-text span{font-size:12.5px;color:var(--muted);line-height:1.5}
@@ -78,22 +74,22 @@ textarea.input{resize:vertical;min-height:64px;line-height:1.5}
 #appView{display:flex;min-height:100vh}
 #sidebar{width:218px;flex:none;background:var(--side);color:#d8dee9;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .side-brand{padding:22px 20px 18px;border-bottom:1px solid rgba(216,222,233,.12)}
-.side-brand .brand-mark{width:40px;height:40px;font-size:19px;margin-bottom:10px}
+.side-brand .brand-mark{background:var(--side2);width:40px;height:40px;font-size:19px;margin-bottom:10px}
 .side-brand h1{font-size:20px;color:#eceff4;font-weight:800}
-.side-brand p{font-size:12px;color:#9aa7ba;margin-top:3px}
+.side-brand p{font-size:12px;color:#8b96ab;margin-top:3px}
 #sideNav{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:3px;overflow-y:auto}
 .nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#c3ccd9;font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;text-align:left;width:100%;transition:all .15s}
 .nav-item svg{width:18px;height:18px;flex:none}
 .nav-item:hover{background:var(--side2);color:#eceff4}
 .nav-item.on{background:var(--accent);color:#fff}
-.side-foot{padding:14px 20px;border-top:1px solid rgba(216,222,233,.12);font-size:12px;color:#9aa7ba;line-height:1.9}
+.side-foot{padding:14px 20px;border-top:1px solid rgba(216,222,233,.12);font-size:12px;color:#8b96ab;line-height:1.9}
 .side-foot b{color:#d8dee9;font-weight:600}
 #main{flex:1;min-width:0;display:flex;flex-direction:column}
-#topbar{position:sticky;top:0;z-index:40;background:rgba(236,239,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:13px 26px;display:flex;align-items:center;gap:12px}
+#topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:13px 26px;display:flex;align-items:center;gap:12px}
 #topbar h2{font-size:18px;font-weight:800;margin-right:auto}
 #content{width:100%;max-width:1240px;margin:0 auto;padding:24px 26px 40px}
 .page{display:none}.page.on{display:block}
-.banner{display:flex;gap:10px;align-items:flex-start;background:#f7ecd2;border:1px solid #e8d5a3;color:#6e571f;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.6}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--amberbg);border:1px solid #ecd9ae;color:var(--amber);border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:13.5px;line-height:1.6}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
 .card h3{font-size:15.5px;font-weight:800;margin-bottom:4px}
 .card .card-sub{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
@@ -107,14 +103,14 @@ textarea.input{resize:vertical;min-height:64px;line-height:1.5}
 .stat-card .s-label{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.5px}
 .stat-card .s-value{font-size:27px;font-weight:800;margin:6px 0 4px;letter-spacing:-.5px}
 .stat-card .s-sub{font-size:12.5px;color:var(--muted);line-height:1.55}
-.bar{height:7px;background:#e5e9f0;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar{height:7px;background:#e5eaf1;border-radius:99px;overflow:hidden;margin-top:10px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
-.bar i.green{background:var(--green-d)}.bar i.orange{background:var(--orange)}.bar i.purple{background:var(--purple)}
+.bar i.warn{background:#d9a441}.bar i.hot{background:var(--red)}
 .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .toolbar .spacer{flex:1}
 .search-box{position:relative;min-width:220px;flex:0 1 300px}
 .search-box input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:8px;background:#fff;outline:none}
-.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,129,172,.18)}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,129,172,.16)}
 .search-box svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
 .hint-line{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.7}
 .hint-line b{color:var(--text)}
@@ -123,7 +119,7 @@ textarea.input{resize:vertical;min-height:64px;line-height:1.5}
 .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto;margin-bottom:18px}
 table{width:100%;border-collapse:collapse;min-width:720px}
 th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px;padding:12px 16px;border-bottom:1px solid var(--line);background:#f7f9fc;white-space:nowrap}
-td{padding:13px 16px;border-bottom:1px solid #eef1f6;vertical-align:middle;white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid #e8edf3;vertical-align:middle;white-space:nowrap}
 tr:last-child td{border-bottom:none}
 tbody tr:hover{background:#f7f9fc}
 .cell-name{font-weight:700}
@@ -134,14 +130,14 @@ tbody tr:hover{background:#f7f9fc}
 .empty-state p{font-size:13px;line-height:1.7}
 
 /* ---------- 弹窗 ---------- */
-.overlay{position:fixed;inset:0;background:rgba(46,52,64,.55);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto}
+.overlay{position:fixed;inset:0;background:rgba(35,41,54,.55);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto}
 .modal{background:#fff;border-radius:14px;width:620px;max-width:100%;box-shadow:0 22px 60px rgba(0,0,0,.3);animation:pop .16s ease}
 .modal.wide{width:700px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .modal-head{display:flex;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line)}
 .modal-head h3{font-size:16.5px;font-weight:800;margin-right:auto}
-.modal-close{border:none;background:#eef1f6;width:30px;height:30px;border-radius:8px;font-size:14px;color:#4c566a}
-.modal-close:hover{background:#e0e6ef}
+.modal-close{border:none;background:#eef2f7;width:30px;height:30px;border-radius:8px;font-size:14px;color:#4c566a}
+.modal-close:hover{background:#e8edf3}
 .modal-body{padding:20px 22px;max-height:calc(100vh - 220px);overflow-y:auto}
 .modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:15px 22px;border-top:1px solid var(--line)}
 .modal .err{color:var(--red);font-size:13px;margin-top:8px;line-height:1.6;white-space:pre-wrap}
@@ -149,7 +145,7 @@ tbody tr:hover{background:#f7f9fc}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
 .form-section{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:1px;margin:18px 0 12px;padding-top:16px;border-top:1px dashed var(--line)}
 .form-section:first-child{margin-top:0;padding-top:0;border-top:none}
-.port-draw{display:flex;align-items:center;gap:10px;background:#f2f5f9;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.port-draw{display:flex;align-items:center;gap:10px;background:#f4f7fb;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .port-draw b{font-size:17px;letter-spacing:.5px;margin-right:auto}
 .qr-wrap{text-align:center;padding:6px 0}
 .qr-wrap canvas{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
@@ -157,15 +153,15 @@ tbody tr:hover{background:#f7f9fc}
 .link-box input{flex:1;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}
 .link-list{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto}
 .link-list .li{display:flex;gap:8px;align-items:center}
-.link-list .li span{flex:1;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;line-height:1.5}
+.link-list .li span{flex:1;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:#f4f7fb;border:1px solid var(--line);border-radius:8px;padding:8px 10px;line-height:1.5}
 
 /* ---------- toast ---------- */
 #toasts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:92vw}
 .toast{background:var(--side);color:#eceff4;padding:11px 20px;border-radius:10px;font-size:13.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center;max-width:92vw;line-height:1.55}
-.toast.ok{background:#5b7a45}.toast.error{background:#a03d47}
+.toast.ok{background:var(--ink)}.toast.error{background:var(--ink)}
 
 /* ---------- 仪表盘/其它 ---------- */
-.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed #eef1f6;font-size:13.5px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed #e6ebf2;font-size:13.5px}
 .kv:last-child{border-bottom:none}
 .kv span{color:var(--muted)}.kv b{font-weight:700;text-align:right;word-break:break-all}
 .btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
@@ -173,7 +169,7 @@ tbody tr:hover{background:#f7f9fc}
 .conn-split{display:flex;gap:26px;margin-top:6px}
 .conn-split div b{font-size:19px;display:block}
 .conn-split div span{font-size:12px;color:var(--muted);font-weight:700}
-.ratio-bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:#e5e9f0;margin-top:14px}
+.ratio-bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:#e5eaf1;margin-top:14px}
 .ratio-bar i{display:block;height:100%}
 #rateChart{width:100%;height:150px;display:block}
 .chart-legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:8px}
@@ -181,7 +177,7 @@ tbody tr:hover{background:#f7f9fc}
 .dns-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
 .dns-card{border:2px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;background:#fff;transition:all .15s;text-align:left;width:100%}
 .dns-card:hover{border-color:var(--accent2)}
-.dns-card.on{border-color:var(--accent);background:#f2f6fb;box-shadow:0 0 0 3px rgba(94,129,172,.15)}
+.dns-card.on{border-color:var(--accent);background:#eef3f9;box-shadow:0 0 0 3px rgba(94,129,172,.13)}
 .dns-card h4{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
 .dns-card .radio{width:17px;height:17px;border-radius:50%;border:2px solid #c3ccd9;flex:none;position:relative}
 .dns-card.on .radio{border-color:var(--accent)}
@@ -189,14 +185,14 @@ tbody tr:hover{background:#f7f9fc}
 .dns-card p{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:8px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .steps.c4{grid-template-columns:repeat(4,1fr)}
-.step{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:16px}
+.step{background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:16px}
 .step .n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
 .step b{display:block;margin-bottom:5px;font-size:13.5px}
 .step p{font-size:12.5px;color:var(--muted);line-height:1.65}
 .cmd-box{display:flex;gap:8px;align-items:stretch;margin-top:10px}
-.cmd-box code{flex:1;background:var(--side);color:#d8dee9;border-radius:8px;padding:11px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;line-height:1.6}
-#logbox{background:var(--side);color:#d8dee9;border-radius:10px;padding:16px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.75;height:430px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
-.result-box{background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:13px 16px;font-size:13px;line-height:1.8;margin-top:12px;white-space:pre-wrap;word-break:break-all}
+.cmd-box code{flex:1;background:#232936;color:#d8e2f0;border-radius:8px;padding:11px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;line-height:1.6}
+#logbox{background:#232936;color:#c9d4e6;border-radius:10px;padding:16px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.75;height:430px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
+.result-box{background:#f4f7fb;border:1px solid var(--line);border-radius:9px;padding:13px 16px;font-size:13px;line-height:1.8;margin-top:12px;white-space:pre-wrap;word-break:break-all}
 .result-box:empty{display:none}
 
 /* ---------- 手机端 ---------- */
@@ -212,14 +208,14 @@ tbody tr:hover{background:#f7f9fc}
   .row2,.row3{grid-template-columns:1fr}
   .modal-body{max-height:calc(100vh - 190px)}
   #bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--side);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  #bottomNav button{flex:1;background:transparent;border:none;color:#9aa7ba;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:9px}
+  #bottomNav button{flex:1;background:transparent;border:none;color:#8b96ab;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:9px}
   #bottomNav button svg{width:20px;height:20px}
-  #bottomNav button.on{color:#fff;background:var(--accent)}
-  #moreDrawer{display:block;position:fixed;inset:0;z-index:90;background:rgba(46,52,64,.55)}
+  #bottomNav button.on{color:#fff;background:var(--side2)}
+  #moreDrawer{display:block;position:fixed;inset:0;z-index:90;background:rgba(35,41,54,.55)}
   #moreDrawer .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
   #moreDrawer h3{font-size:15px;font-weight:800;margin-bottom:12px}
-  #moreDrawer .sheet button.item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border:none;background:#f7f9fc;border-radius:10px;font-size:14.5px;font-weight:600;margin-bottom:8px;color:var(--text);text-align:left}
-  #moreDrawer .sheet button.item svg{width:19px;height:19px;color:var(--accent)}
+  #moreDrawer .sheet button.item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border:none;background:transparent;border-radius:10px;font-size:14.5px;font-weight:600;margin-bottom:8px;color:var(--text);text-align:left}
+  #moreDrawer .sheet button.item svg{width:19px;height:19px;color:var(--ink2)}
   #toasts{bottom:88px}
   .login-card{padding:28px 24px 22px}
 }
@@ -233,22 +229,12 @@ tbody tr:hover{background:#f7f9fc}
   <div class="login-card">
     <div class="brand-mark">zu</div>
     <h1>zu-ui</h1>
-    <div class="login-sub">单机版 · 装哪台管哪台</div>
     <div class="field"><label for="loginUser">用户名</label>
       <input class="input" id="loginUser" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="请输入用户名"></div>
     <div class="field"><label for="loginPass">密码</label>
       <input class="input" id="loginPass" type="password" autocomplete="off" placeholder="请输入密码"></div>
     <div class="login-err" id="loginErr"></div>
     <button class="btn primary block" id="loginBtn">登 录</button>
-    <div class="login-features">
-      <div class="lf-title">核心功能</div>
-      <ul>
-        <li>10 种节点协议</li><li>批量创建节点</li>
-        <li>二维码 / 链接分享</li><li>出口管理与测试</li>
-        <li>DNS 设置</li><li>核心自动更新</li>
-        <li>连接与流量统计</li><li>备份 / 恢复</li>
-      </ul>
-    </div>
   </div>
 </div>
 
@@ -258,7 +244,6 @@ tbody tr:hover{background:#f7f9fc}
     <div class="side-brand">
       <div class="brand-mark">zu</div>
       <h1>zu-ui</h1>
-      <p>单机版 · 装哪台管哪台</p>
     </div>
     <nav id="sideNav"></nav>
     <div class="side-foot" id="sideFoot">核心版本 <b>—</b><br>IPv6 <b>—</b></div>
@@ -271,9 +256,6 @@ tbody tr:hover{background:#f7f9fc}
       <button class="btn sm" id="logoutBtn">退出</button>
     </header>
     <div id="content">
-      <div class="banner hidden" id="defaultPwBanner">
-        <span>⚠️</span><span>当前仍在使用默认账号密码，请尽快到「面板设置」修改账号和密码，避免面板被他人登录。</span>
-      </div>
       <section class="page" id="page-dashboard"></section>
       <section class="page" id="page-nodes"></section>
       <section class="page" id="page-exits"></section>
@@ -2820,7 +2802,6 @@ function onStatus(){const s=state.status;if(!s)return;
  ip.textContent="IPv6 "+(s.ipv6Enabled?"已开启":"已关闭");
  $("#sideFoot").innerHTML="核心版本 <b>"+esc(s.coreVersion||"未知")+"</b><br>IPv6 <b>"+
   (s.ipv6Enabled?"已开启":"已关闭")+"</b><br>面板版本 <b>"+esc(s.panelVersion||"—")+"</b>";
- $("#defaultPwBanner").classList.toggle("hidden",!s.defaultPassword);
  /* 速率历史：优先后端 rateHistory，否则本地按 netRx/netTx 差分 */
  if(Array.isArray(s.rateHistory)&&s.rateHistory.length){
   state.rateHist=s.rateHistory.map(h=>({rx:+h.rx||0,tx:+h.tx||0})).slice(-30);}
@@ -2849,13 +2830,13 @@ function renderDashboard(light){const s=state.status;const el=$("#page-dashboard
   '<div class="stat-card"><div class="s-label">CPU 使用率</div><div class="s-value">'+cpuP+'%</div>'+
    '<div class="s-sub">'+(s.cpuCores?s.cpuCores+" 核":"核心数未知")+
    (s.loadAvg!=null?" · 负载 "+esc(Array.isArray(s.loadAvg)?s.loadAvg.join(" / "):s.loadAvg):"")+'</div>'+
-   '<div class="bar"><i style="width:'+cpuP+'%"></i></div></div>'+
+   '<div class="bar"><i class="'+(cpuP>=90?"hot":cpuP>=75?"warn":"")+'" style="width:'+cpuP+'%"></i></div></div>'+
   '<div class="stat-card"><div class="s-label">内存</div><div class="s-value">'+memP+'%</div>'+
    '<div class="s-sub">已用 '+fmtBytes(s.memUsed)+" / 共 "+fmtBytes(s.memTotal)+'</div>'+
-   '<div class="bar"><i class="green" style="width:'+memP+'%"></i></div></div>'+
+   '<div class="bar"><i class="'+(memP>=90?"hot":memP>=75?"warn":"")+'" style="width:'+memP+'%"></i></div></div>'+
   '<div class="stat-card"><div class="s-label">磁盘</div><div class="s-value">'+diskP+'%</div>'+
    '<div class="s-sub">已用 '+fmtBytes(s.diskUsed)+" / 共 "+fmtBytes(s.diskTotal)+'</div>'+
-   '<div class="bar"><i class="orange" style="width:'+diskP+'%"></i></div></div>'+
+   '<div class="bar"><i class="'+(diskP>=90?"hot":diskP>=75?"warn":"")+'" style="width:'+diskP+'%"></i></div></div>'+
   '<div class="stat-card"><div class="s-label">系统运行时间</div><div class="s-value" style="font-size:22px;padding-top:4px">'+
    fmtUptime(s.sysUptimeSec!=null?s.sysUptimeSec:s.uptimeSec)+'</div>'+
    '<div class="s-sub">'+esc(s.osInfo||"系统信息未知")+"<br>面板已运行 "+fmtUptime(s.uptimeSec)+"</div></div></div>"+
@@ -2874,19 +2855,19 @@ function renderDashboard(light){const s=state.status;const el=$("#page-dashboard
   '<div class="card"><div class="card-head"><h3>核心自动更新</h3>'+
    '<span class="pill '+(set.coreAutoUpdate?"ok":"")+'">'+(set.coreAutoUpdate?"已开启":"已关闭")+"</span></div>"+
    '<div class="switch-row"><div class="sr-text"><b>自动更新核心</b>'+
-   '<span>仅更新到最新稳定版，更新前校验配置，失败自动回滚</span></div>'+
+   '</div>'+
    switchHTML("dashAutoUpdate",!!set.coreAutoUpdate)+"</div>"+
    '<div class="kv"><span>检查间隔</span><b>'+(set.coreUpdateIntervalHours||24)+" 小时</b></div>"+
    '<div class="kv"><span>上次检查</span><b>'+fmtTime(s.lastCoreCheck)+"</b></div></div></div>"+
  '<div class="grid c2">'+
-  '<div class="card"><h3>当前连接</h3><div class="card-sub">全部节点当前连接数</div>'+
+  '<div class="card"><h3>当前连接</h3>'+
    '<div class="conn-big">'+tot+'</div><div class="conn-split">'+
    "<div><b>"+tcp+"</b><span>TCP</span></div><div><b>"+udp+"</b><span>UDP</span></div></div>"+
    '<div class="ratio-bar"><i style="background:var(--accent);width:'+(tot?tcp/tot*100:0)+'%"></i>'+
    '<i style="background:var(--teal);width:'+(tot?udp/tot*100:0)+'%"></i></div>'+
    '<div class="chart-legend"><span><i style="background:var(--accent)"></i>TCP</span>'+
    '<span><i style="background:var(--teal)"></i>UDP</span></div></div>'+
-  '<div class="card"><h3>流量统计</h3><div class="card-sub">服务器网卡累计流量</div>'+
+  '<div class="card"><h3>流量统计</h3>'+
    '<div class="kv"><span>↑ 上行合计</span><b>'+fmtBytes(s.trafficUp!=null?s.trafficUp:s.netTx)+"</b></div>"+
    '<div class="kv"><span>↓ 下行合计</span><b>'+fmtBytes(s.trafficDown!=null?s.trafficDown:s.netRx)+"</b></div>"+
    '<div class="kv"><span>当前上行速率</span><b>'+fmtRate(s.txRate!=null?s.txRate:lastRate.tx)+"</b></div>"+
@@ -2895,7 +2876,7 @@ function renderDashboard(light){const s=state.status;const el=$("#page-dashboard
   '<span class="pill info">↓ '+fmtRate(lastRate.rx)+'</span><span class="pill ok">↑ '+fmtRate(lastRate.tx)+"</span></div>"+
   '<canvas id="rateChart"></canvas><div class="chart-legend">'+
   '<span><i style="background:var(--accent)"></i>下行</span>'+
-  '<span><i style="background:var(--green-d)"></i>上行</span></div></div>';
+  '<span><i style="background:#a3be8c"></i>上行</span></div></div>';
  $("#dashCoreRestart").onclick=()=>coreAction("core/restart","核心已重启");
  $("#dashCoreStop").onclick=()=>confirmModal("停止核心","停止后全部节点将无法连接，确定停止 sing-box 核心？",
   "停止",async()=>{await coreAction("core/stop","核心已停止");},true);
@@ -2911,10 +2892,10 @@ function drawRateChart(){const cv=$("#rateChart");if(!cv)return;
  if(!w)return;cv.width=w*dpr;cv.height=h*dpr;
  const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
  const data=state.rateHist;const pad={l:6,r:6,t:10,b:16};
- ctx.strokeStyle="#e5e9f0";ctx.lineWidth=1;
+ ctx.strokeStyle="#e1e8f0";ctx.lineWidth=1;
  for(let i=0;i<=3;i++){const y=pad.t+(h-pad.t-pad.b)*i/3;
   ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();}
- ctx.fillStyle="#8b96a8";ctx.font="11px sans-serif";
+ ctx.fillStyle="#7b88a1";ctx.font="11px sans-serif";
  ctx.fillText("60 秒前",pad.l,h-3);const t="现在";ctx.fillText(t,w-pad.r-ctx.measureText(t).width,h-3);
  if(data.length<2){ctx.fillText("数据采集中…",pad.l+4,pad.t+14);return;}
  const max=Math.max(1024,...data.map(d=>Math.max(d.rx,d.tx)))*1.15;
@@ -2926,7 +2907,7 @@ function drawRateChart(){const cv=$("#rateChart");if(!cv)return;
   ctx.strokeStyle=color;ctx.lineWidth=2;ctx.lineJoin="round";ctx.stroke();
   if(fill){ctx.lineTo(pad.l+(w-pad.l-pad.r)*(data.length-1)/29,h-pad.b);
    ctx.lineTo(pad.l,h-pad.b);ctx.closePath();ctx.fillStyle=fill;ctx.fill();}};
- line("rx","#5e81ac","rgba(94,129,172,.13)");line("tx","#7fa463","rgba(127,164,99,.13)");}
+ line("rx","#5e81ac","rgba(94,129,172,.13)");line("tx","#a3be8c",null);}
 async function coreAction(path,okMsg){try{const d=await api(path,{method:"POST",body:{}});
   if(d&&d.ok===false)throw new Error(d.message||"操作失败");
   toast((d&&d.message)||okMsg,"ok");await loadStatus();return d;}
@@ -2948,7 +2929,7 @@ function renderNodes(){const el=$("#page-nodes");const s=state.status||{},set=st
   (set.poolFree!=null?' · 空闲 <b>'+set.poolFree+'</b> 个':"")+"</div>"+
  (state.nodes.length===0?
   '<div class="table-wrap"><div class="empty-state"><div class="e-title">暂无节点</div>'+
-  "<p>还没有创建任何节点。<br>点击「添加节点」创建第一个节点，或用「批量创建」一次建多个。</p></div></div>":
+  "<p>点击「添加节点」创建。</p></div></div>":
   '<div class="table-wrap"><table><thead><tr><th>启用</th><th>名称</th><th>协议</th><th>端口</th>'+
   "<th>连接 TCP/UDP</th><th>流量 ↑/↓</th><th>操作</th></tr></thead><tbody>"+
   (list.length?list.map(n=>"<tr>"+
@@ -3166,7 +3147,7 @@ function renderExits(){const el=$("#page-exits");
  state.exits.map(e=>{const t=state.exitTests[e.id];
   return "<tr>"+'<td><div class="cell-name">'+esc(e.name)+
    (e.builtin?' <span class="pill">不可删</span>':"")+'</div>'+
-   (e.builtin?'<div class="cell-sub">'+(e.id==="direct"?"流量直接从本机发出":"流量直接丢弃，不发出")+"</div>":"")+"</td>"+
+   (e.builtin?'<div class="cell-sub">'+(e.id==="direct"?"本机直连":"丢弃流量")+"</div>":"")+"</td>"+
    "<td>"+esc(exitTypeName(e.type))+"</td>"+
    "<td>"+(e.builtin?"—":esc(e.server)+":"+e.serverPort)+"</td>"+
    "<td>"+(e.usedBy!=null?e.usedBy:usedByCount(e.id))+"</td>"+
@@ -3175,14 +3156,8 @@ function renderExits(){const el=$("#page-exits");
    (e.builtin?"":'<button class="icon-btn" data-edit-exit="'+e.id+'" title="编辑">'+ICONS.edit+"</button>"+
     '<button class="icon-btn danger" data-del-exit="'+e.id+'" title="删除">'+ICONS.trash+"</button>")+
    "</div></td></tr>";}).join("")+
- "</tbody></table></div>"+
- '<div class="card"><h3>出口怎么用</h3><div class="card-sub">出口决定节点的流量最终从哪里发出，换出口不改变节点链接，客户端不用重新导入。</div>'+
- '<div class="steps">'+
-  '<div class="step"><div class="n">1</div><b>添加出口</b><p>粘贴已有的节点链接自动识别，或手动填写 SOCKS5 / HTTP / Shadowsocks / VLESS 等出口。</p></div>'+
-  '<div class="step"><div class="n">2</div><b>节点选出口</b><p>在「节点管理」添加或编辑节点时选择出口，默认走「直连」。</p></div>'+
-  '<div class="step"><div class="n">3</div><b>测试确认</b><p>点「测试」确认连通并查看出口 IP，确认流量确实从该出口发出。</p></div>'+
- "</div></div>";
- $("#addExitBtn").onclick=()=>openExitModal(null);
+ "</tbody></table></div>";
+$("#addExitBtn").onclick=()=>openExitModal(null);
  $$("[data-test-exit]").forEach(b=>b.onclick=()=>testExit(b.dataset.testExit,b));
  $$("[data-edit-exit]").forEach(b=>b.onclick=()=>{
   const e=state.exits.find(x=>x.id===b.dataset.editExit);if(e)openExitModal(e);});
@@ -3283,12 +3258,10 @@ function openExitModal(exit){const editing=!!exit;const e=exit||{};
   try{await doParse();}catch(e){}},60));}
 
 /* ================= DNS 设置 ================= */
-const DNS_CARDS=[["system","系统 DNS","使用服务器系统自带的解析，默认选项，无需额外配置。"],
- ["cloudflare","Cloudflare DoH","加密解析（1.1.1.1），解析结果不被中间环节篡改。"],
- ["google","Google DoH","加密解析（8.8.8.8），解析结果不被中间环节篡改。"]];
+const DNS_CARDS=[["system","系统 DNS","默认"],["cloudflare","Cloudflare DoH","1.1.1.1"],["google","Google DoH","8.8.8.8"]];
 function renderDNS(){const set=state.settings||{};state.dnsSel=set.dns||"system";
  $("#page-dns").innerHTML=
- '<div class="card"><h3>上游 DNS</h3><div class="card-sub">节点流量中的域名由这里选择的 DNS 解析。</div>'+
+ '<div class="card"><h3>上游 DNS</h3>'+
  '<div class="dns-cards">'+DNS_CARDS.map(c=>
   '<button class="dns-card'+(state.dnsSel===c[0]?" on":"")+'" data-dns="'+c[0]+'">'+
   "<h4><span class=\"radio\"></span>"+c[1]+"</h4><p>"+c[2]+"</p></button>").join("")+"</div>"+
@@ -3298,7 +3271,7 @@ function renderDNS(){const set=state.settings||{};state.dnsSel=set.dns||"system"
    '<option value="'+o[0]+'"'+((set.dnsStrategy||"prefer_ipv4")===o[0]?" selected":"")+">"+
    o[1]+"（"+o[0]+"）</option>").join("")+"</select>")+
  '<div class="field"><label>DNS 缓存</label><div class="switch-row" style="padding:2px 0">'+
-  "<span>缓存解析结果，加快重复访问</span>"+switchHTML("dnsCache",!!set.dnsCache)+"</div></div></div>"+
+  "<span>启用缓存</span>"+switchHTML("dnsCache",!!set.dnsCache)+"</div></div></div>"+
  '<div class="btn-row"><button class="btn primary" id="dnsSave">保存并应用</button></div></div>';
  $$("[data-dns]").forEach(b=>b.onclick=()=>{state.dnsSel=b.dataset.dns;
   $$("[data-dns]").forEach(x=>x.classList.toggle("on",x===b));});
@@ -3328,8 +3301,8 @@ function renderCore(){const s=state.status||{},set=state.settings||{};
   '<button class="btn" id="coreRestartBtn">重启核心</button></div>'+
   '<div class="result-box" id="coreResult"></div></div>'+
  '<div class="card"><h3>后台自动更新</h3>'+
-  '<div class="card-sub">后台定时检测并更新核心，更新前校验配置，失败自动回滚到旧版。</div>'+
-  '<div class="switch-row"><div class="sr-text"><b>自动更新核心</b><span>仅更新到最新稳定版</span></div>'+
+  
+  '<div class="switch-row"><div class="sr-text"><b>自动更新核心</b></div>'+
   switchHTML("coreAutoUpdate",!!set.coreAutoUpdate)+"</div>"+
   field("检查间隔",'<select class="input" id="coreInterval">'+
    intervalOptions(set.coreUpdateIntervalHours||24)+"</select>")+
@@ -3338,24 +3311,17 @@ function renderCore(){const s=state.status||{},set=state.settings||{};
  '<div class="card"><div class="card-head"><h3>IPv6</h3>'+
   '<span class="pill '+(s.ipv6Enabled?"info":"warn")+'">当前'+(s.ipv6Enabled?"已开启":"已关闭")+"</span></div>"+
   '<div class="switch-row"><div class="sr-text"><b>启用 IPv6</b>'+
-  "<span>开启后节点同时监听 IPv6，纯 IPv6 机器必须开启；切换会重启核心，现有连接会短暂中断</span></div>"+
+  "<span>切换会重启核心</span></div>"+
   switchHTML("coreIpv6",!!s.ipv6Enabled)+"</div>"+
   '<div class="kv"><span>服务器 IPv4</span><b>'+esc(s.serverIP4||"未检测到")+"</b></div>"+
   '<div class="kv"><span>服务器 IPv6</span><b>'+esc(s.serverIP6||"未检测到")+"</b></div></div>"+
- '<div class="card"><h3>自动更新流程</h3><div class="card-sub">每一步都校验通过才切换，任何一步失败都保持旧版继续运行。</div>'+
-  '<div class="steps c4">'+
-  '<div class="step"><div class="n">1</div><b>检测新版</b><p>定时查询 sing-box 最新稳定版，与当前版本对比。</p></div>'+
-  '<div class="step"><div class="n">2</div><b>下载新版</b><p>下载对应架构的稳定版核心到临时位置，不动正在运行的旧版。</p></div>'+
-  '<div class="step"><div class="n">3</div><b>校验配置</b><p>用新版核心校验当前全部节点配置，校验不过直接放弃更新。</p></div>'+
-  '<div class="step"><div class="n">4</div><b>切换 / 回滚</b><p>校验通过才切换并重启核心；启动失败自动回滚旧版。</p></div>'+
-  "</div></div>"+
- '<div class="card"><h3>更新日志</h3><div class="card-sub">核心检测与更新的记录。</div>'+
+ '<div class="card"><h3>更新日志</h3>'+
   (log.length?'<div class="table-wrap" style="box-shadow:none;margin:0"><table style="min-width:0">'+
    "<thead><tr><th>时间</th><th>结果</th></tr></thead><tbody>"+
    log.map(l=>"<tr><td>"+esc(fmtTime(l.time))+"</td><td style=\"white-space:normal\">"+
     esc(l.result||"")+"</td></tr>").join("")+"</tbody></table></div>":
    '<div class="empty-state" style="padding:30px"><div class="e-title">暂无更新记录</div>'+
-   "<p>检测或更新核心后，记录会显示在这里。</p></div>")+"</div>";
+   "</div>")+"</div>";
  $("#coreCheckBtn").onclick=async e=>{e.target.disabled=true;e.target.textContent="检测中…";
   try{const d=await coreCheckUpdate();
    const msg=d.message||(d.hasUpdate?"有新版 "+(d.latest||d.latestCoreVersion||""):"已是最新稳定版");
@@ -3396,16 +3362,16 @@ function renderService(){const s=state.status||{},set=state.settings||{};
   '<div class="btn-row"><button class="btn primary" id="svcRestart">重启核心</button>'+
   '<button class="btn danger" id="svcStop">停止</button>'+
   '<button class="btn" id="svcStart">启动</button></div></div>'+
- '<div class="card"><h3>配置检查</h3><div class="card-sub">用核心校验当前全部节点与出口配置是否合法。</div>'+
+ '<div class="card"><h3>配置检查</h3>'+
   '<div class="btn-row" style="margin-top:0"><button class="btn primary" id="checkConfigBtn">检查配置</button></div>'+
   '<div class="result-box" id="checkConfigResult"></div></div></div>'+
  '<div class="grid c2">'+
- '<div class="card"><h3>定时重启</h3><div class="card-sub">按间隔自动重启核心，重启时现有连接会短暂中断。</div>'+
+ '<div class="card"><h3>定时重启</h3>'+
   '<div class="switch-row"><div class="sr-text"><b>启用定时重启</b></div>'+
   switchHTML("schedRestart",!!set.scheduledRestartEnabled)+"</div>"+
   field("间隔（小时）",inp("schedHours",set.scheduledRestartHours||24,"如 24","number"))+
   '<div class="btn-row"><button class="btn primary" id="schedSave">保存</button></div></div>'+
- '<div class="card"><h3>时间诊断</h3><div class="card-sub">检查服务器时间与时区，时间偏差过大会影响部分协议握手。</div>'+
+ '<div class="card"><h3>时间诊断</h3>'+
   '<div class="btn-row" style="margin-top:0"><button class="btn primary" id="timeDiagBtn">开始诊断</button></div>'+
   '<div class="result-box" id="timeDiagResult"></div></div></div>'+
  '<div class="card"><div class="card-head"><h3>实时日志</h3>'+
@@ -3469,7 +3435,7 @@ function renderSettings(){const set=state.settings||{},s=state.status||{};
  const installCmd="curl -fsSL https://raw.githubusercontent.com/Forlorn-zulpo/zu-ui/main/install.sh | sh";
  $("#page-settings").innerHTML=
  '<div class="grid c2">'+
- '<div class="card"><h3>面板访问</h3><div class="card-sub">修改端口或路径后，面板地址随之变化，请用新地址重新打开。</div>'+
+ '<div class="card"><h3>面板访问</h3>'+
   '<div class="field"><label>面板端口</label>'+segHTML("set_portMode",
    [["auto","自动随机"],["manual","手动填写"]],"manual")+
    '<div id="set_portAuto" class="hidden" style="margin-top:10px"><div class="port-draw">'+
@@ -3481,14 +3447,14 @@ function renderSettings(){const set=state.settings||{},s=state.status||{};
   '<div class="btn-row"><button class="btn primary" id="panelAccessSave">保存并应用</button></div></div>'+
  '<div class="card"><h3>IPv6 / 账号安全</h3>'+
   '<div class="switch-row"><div class="sr-text"><b>启用 IPv6</b>'+
-  "<span>切换会重启核心，现有连接会短暂中断</span></div>"+
+  "<span>切换会重启核心</span></div>"+
   switchHTML("set_ipv6",!!(set.ipv6Enabled!=null?set.ipv6Enabled:s.ipv6Enabled))+"</div>"+
   field("账号",inp("set_username",set.username||"","登录用户名"))+
   field("新密码",'<input class="input" id="set_password" type="password" autocomplete="new-password" placeholder="不改留空">')+
   '<div class="btn-row"><button class="btn primary" id="accountSave">保存</button></div></div></div>'+
  '<div class="card"><div class="card-head"><h3>可用端口池</h3>'+
   '<span class="pill info">当前生效</span></div>'+
-  '<div class="card-sub">节点自动随机端口从这个池里抽。NAT 机器填服务商映射给你的端口。</div>'+
+  
   field("端口池",inp("set_portPool",set.portPool||"10000-60000","如 20000-20020 或 20001,20005,20009"),
    "格式：范围 20000-20020、单个端口 20001,20005,20009，或混合 20000-20020,20025")+
   '<div class="kv"><span>解析预览</span><b id="poolPreview"></b></div>'+
@@ -3496,13 +3462,13 @@ function renderSettings(){const set=state.settings||{},s=state.status||{};
   '<button class="btn" id="poolReset">恢复默认（10000-60000）</button></div></div>'+
  '<div class="grid c2">'+
  '<div class="card"><h3>一键部署</h3>'+
-  '<div class="card-sub">在新服务器上执行下面一条命令即可安装。安装时可选固定模式（默认端口与路径）或手动模式（自己填端口、账号、密码、路径）。</div>'+
+  
   '<div class="cmd-box"><code id="installCmd">'+esc(installCmd)+'</code>'+
   '<button class="btn" id="copyInstall">复制</button></div>'+
-  '<div class="kv" style="margin-top:10px"><span>固定模式</span><b>默认端口与路径，装完直接打开</b></div>'+
-  '<div class="kv"><span>手动模式</span><b>安装时自己填写端口 / 账号 / 密码 / 路径</b></div></div>'+
+  
+  '</div>'+
  '<div class="card"><h3>备份 / 恢复</h3>'+
-  '<div class="card-sub">备份包含全部节点、出口与面板设置。恢复会覆盖当前数据，请谨慎操作。</div>'+
+  '<div class="card-sub">恢复会覆盖当前数据。</div>'+
   '<div class="btn-row" style="margin-top:0"><button class="btn primary" id="backupBtn">下载备份</button>'+
   '<label class="btn" style="cursor:pointer">上传恢复文件'+
   '<input type="file" id="restoreFile" accept=".json,application/json" class="hidden"></label></div>'+

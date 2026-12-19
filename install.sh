@@ -49,7 +49,7 @@
 #   ZULPO_SKIP_CORE   仅 ZULPO_TEST_ROOT 下有效：跳过核心下载（测菜单逻辑）。
 #   ZULPO_PUBLIC_IP   覆盖访问地址里显示的 IP。
 
-DOWNLOAD_URL="${DOWNLOAD_URL:-https://github.com/Forlorn-zulpo/zu-ui/raw/main/dist/zu-ui-1.0.4.tar.gz}"
+DOWNLOAD_URL="${DOWNLOAD_URL:-https://github.com/Forlorn-zulpo/zu-ui/raw/main/dist/zu-ui-1.0.5.tar.gz}"
 GITHUB_MIRROR="${GITHUB_MIRROR-https://ghproxy.net https://mirror.ghproxy.com https://gh-proxy.com}"
 
 SING_BOX_API="https://api.github.com/repos/SagerNet/sing-box/releases/latest"

@@ -2,7 +2,7 @@
 # Build release tarball into ~/workspace/your_files/
 set -eu
 cd "$(dirname "$0")"
-VER=1.0.4
+VER=1.0.5
 STAGE="dist/zu-ui-$VER"
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
