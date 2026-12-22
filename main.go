@@ -20,7 +20,7 @@ import (
 	"time"
 )
 
-const panelVersion = "1.0.5"
+const panelVersion = "1.0.6"
 
 //go:embed web/index.html
 var indexHTML []byte

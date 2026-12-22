@@ -1,6 +1,6 @@
-# zu-ui（sing-box 单机面板）
+# zu-ui
 
-单机 Web 控制面板，面板与 sing-box 核心在同一台服务器，核心由面板自己拉起管理。
+sing-box Web 控制面板，面板与 sing-box 核心在同一台服务器，核心由面板自己拉起管理。
 
 支持：Debian/Ubuntu（systemd）、Alpine（OpenRC）；amd64、arm64；纯 IPv4、纯 IPv6、双栈。
 
@@ -23,8 +23,8 @@ curl -fsSL https://raw.githubusercontent.com/Forlorn-zulpo/zu-ui/main/install.sh
 也可以把面板包上传到服务器，解压后运行安装脚本：
 
 ```sh
-tar -xzf zu-ui-1.0.5.tar.gz
-cd zu-ui-1.0.5
+tar -xzf zu-ui-1.0.6.tar.gz
+cd zu-ui-1.0.6
 sh install.sh
 ```
 

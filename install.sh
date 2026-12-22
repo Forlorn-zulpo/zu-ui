@@ -1,5 +1,5 @@
 #!/bin/sh
-# zu-ui（sing-box 单机面板）安装 / 管理脚本
+# zu-ui 安装 / 管理脚本
 #
 # 用法：
 #   sh install.sh          显示数字菜单（主要方式）
@@ -49,7 +49,7 @@
 #   ZULPO_SKIP_CORE   仅 ZULPO_TEST_ROOT 下有效：跳过核心下载（测菜单逻辑）。
 #   ZULPO_PUBLIC_IP   覆盖访问地址里显示的 IP。
 
-DOWNLOAD_URL="${DOWNLOAD_URL:-https://github.com/Forlorn-zulpo/zu-ui/raw/main/dist/zu-ui-1.0.5.tar.gz}"
+DOWNLOAD_URL="${DOWNLOAD_URL:-https://github.com/Forlorn-zulpo/zu-ui/raw/main/dist/zu-ui-1.0.6.tar.gz}"
 GITHUB_MIRROR="${GITHUB_MIRROR-https://ghproxy.net https://mirror.ghproxy.com https://gh-proxy.com}"
 
 SING_BOX_API="https://api.github.com/repos/SagerNet/sing-box/releases/latest"
@@ -1164,7 +1164,7 @@ show_menu() {
     # 不清屏；先立即打印菜单选项，再显示状态（状态含网络探测，
     # 已限时约 2 秒），避免慢网络时清屏后长时间空白。
     msg "========================================"
-    msg "  zu-ui（sing-box 单机面板）"
+    msg "  zu-ui"
     msg "========================================"
     msg "  1  安装（固定：端口 8843，账号 zulpo，路径 /zulpo）"
     msg "  2  安装（手动：填写端口/账号/密码/路径）"
